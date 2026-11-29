@@ -639,6 +639,133 @@
     },
     "note": "게시물 2편 모두 릴스. 유튜브 쇼츠 재사용. 프로필 링크 youtube.com/@TinyWow-m6x"
    }
+  },
+  {
+   "at": "2026-11-29T09:05:00+09:00",
+   "source": "2026-11-29 아침 자동 갱신 (예약 작업 · 공개 페이지·인사이트·관리자 통계 확인값 · 인스타 하마 릴스 커버 재업로드 반영)",
+   "youtube": {
+    "subscribers": 42,
+    "videos": 29,
+    "totalViews": 22454,
+    "longform": {
+     "voyager": 1,
+     "knut": 7,
+     "hachiko": 88,
+     "wojtek": 37,
+     "wildlife": 41,
+     "cuteAnimals": 29,
+     "sum": 203
+    },
+    "shorts": {
+     "top": 1800,
+     "over1000": 15,
+     "publicCount": 23,
+     "latest": {
+      "peacocks": 112,
+      "cats": 1100,
+      "squirrel": 612,
+      "lions": 1800,
+      "dogFollows": 1000,
+      "polarBear": 775,
+      "elephants": 1000,
+      "goldfish": 955,
+      "snowCat": 1100,
+      "dogsFood": 1000,
+      "hachiko": 331,
+      "penguins": 1200,
+      "dolphins": 772,
+      "oldDog": 1000,
+      "bearSoldier": 344,
+      "otters": 1100,
+      "fourBabyAnimals": 1100,
+      "hippoTortoise": 1700,
+      "farmAnimals": 1300,
+      "owls": 1100,
+      "sixBabyAnimals": 52,
+      "deer": 1200,
+      "bears": 1700
+     },
+     "sumApprox": 22353
+    }
+   },
+   "threads": {
+    "followers": 4,
+    "views30d": 17421,
+    "visitors30d": 13823,
+    "reactions30d": 87,
+    "netFollowers": 2,
+    "recentViews": "1.7만회",
+    "status": "게시 정상 (08:00 타래 2편 발행 · 1시간 20회)",
+    "postsToday": {
+     "08:00": 20
+    },
+    "posts11_28": {
+     "08:00": 33,
+     "19:00": 22,
+     "22:00": 43
+    }
+   },
+   "tistory": {
+    "publicPosts": 22,
+    "drafts": 6,
+    "visitsYesterday": 2,
+    "visitorsYesterday": 2,
+    "visitsToday": 1,
+    "visitorsToday": 1,
+    "viewsTotal": 40,
+    "visitorsTotal": 25,
+    "subscribers": 0,
+    "inflow": {
+     "search": "0%",
+     "sns": "0%",
+     "etc": "100%"
+    },
+    "categories": {
+     "주식·증시": 7,
+     "AI·개발": 7,
+     "앱개발기": 3,
+     "유튜브 분석기": 2,
+     "뷰포인트": 1,
+     "개발 삽질 노트": 1,
+     "약관·방침": 4
+    },
+    "latestPost": {
+     "id": 22,
+     "publishedAt": "2026-11-29T08:20:00+09:00",
+     "category": "주식·증시"
+    }
+   },
+   "instagram": {
+    "handle": "@tinywow81",
+    "posts": 3,
+    "followers": 0,
+    "following": 0,
+    "reels": {
+     "hippo": {
+      "shortcode": "DgTf4UTv4K9",
+      "publishedAt": "2026-11-29T09:04:00+09:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "note": "08:30 1차 업로드(DgTcmqCvaz4) 삭제 후 커버 적용 재업로드"
+     },
+     "lions": {
+      "shortcode": "DgSXwHkPl5g",
+      "publishedAt": "2026-11-28T23:00:00+09:00",
+      "views": 168,
+      "likes": 3,
+      "comments": 0
+     },
+     "panda": {
+      "shortcode": "DgRZmv0v6cs",
+      "publishedAt": "2026-11-28T13:30:00+09:00",
+      "views": 200,
+      "likes": 1,
+      "comments": 0
+     }
+    },
+    "note": "게시물 3편 모두 릴스. 유튜브 쇼츠 재사용. 프로필 링크 youtube.com/@TinyWow-m6x"
+   }
   }
  ]
 }
