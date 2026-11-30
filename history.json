@@ -917,6 +917,166 @@
     },
     "note": "게시물 5편 모두 릴스. 유튜브 쇼츠 재사용 4편 + 직접 제작 1편(독수리). 프로필 링크 youtube.com/@TinyWow-m6x"
    }
+  },
+  {
+   "at": "2026-11-30T09:05:00+09:00",
+   "source": "2026-11-30 아침 자동 갱신 (예약 작업 · 공개 페이지·인사이트·관리자 통계 확인값)",
+   "youtube": {
+    "subscribers": 44,
+    "videos": 34,
+    "totalViews": 23903,
+    "longform": {
+     "krakatoa": 1,
+     "voyager": 14,
+     "knut": 7,
+     "hachiko": 109,
+     "wojtek": 37,
+     "wildlife": 42,
+     "cuteAnimals": 29,
+     "sum": 239
+    },
+    "shorts": {
+     "top": 1900,
+     "over1000": 15,
+     "publicCount": 27,
+     "latest": {
+      "moonLander": 53,
+      "redPanda": 898,
+      "recordStars": 11,
+      "cliffClimbers": 4,
+      "peacocks": 134,
+      "cats": 1200,
+      "squirrel": 716,
+      "lions": 1900,
+      "dogFollows": 1000,
+      "polarBear": 789,
+      "elephants": 1000,
+      "goldfish": 955,
+      "snowCat": 1100,
+      "dogsFood": 1000,
+      "hachiko": 333,
+      "penguins": 1300,
+      "dolphins": 772,
+      "oldDog": 1000,
+      "bearSoldier": 344,
+      "otters": 1100,
+      "fourBabyAnimals": 1100,
+      "hippoTortoise": 1700,
+      "farmAnimals": 1300,
+      "owls": 1100,
+      "sixBabyAnimals": 52,
+      "deer": 1200,
+      "bears": 1700
+     },
+     "sumApprox": 23761
+    },
+    "note": "09:00 롱폼 Krakatoa 1883(10:01 · 1회)과 쇼츠 달 착륙선(53회) 신규. 영상별 합계 약 24,000회로 채널 정보란(23,903회)과 97회 차이"
+   },
+   "threads": {
+    "followers": 6,
+    "views30d": 23649,
+    "visitors30d": 19118,
+    "reactions30d": 137,
+    "netFollowers": 4,
+    "recentViews": "2.3만회",
+    "status": "게시 정상 (오늘 08:00 타래 발행 · 댓글 소통 09:30·13:30·21:00 예정)",
+    "postsToday": {
+     "08:00": 10
+    },
+    "posts11_29": {
+     "08:00": 35,
+     "19:00": 93,
+     "22:00": 75
+    },
+    "audience": {
+     "followers": 3,
+     "nonFollowers": "1.4만",
+     "koreaShare": "92%"
+    },
+    "note": "30일 인사이트가 22:40 지연분까지 반영돼 18,782→23,649(+4,867) · 14,768→19,118(+4,350) · 109→137(+28). 오늘 08:00 타래는 1시간에 10회·조회한 사람 9명으로 어제(20회)보다 낮음"
+   },
+   "tistory": {
+    "publicPosts": 24,
+    "drafts": 6,
+    "visitsYesterday": 5,
+    "visitorsYesterday": 5,
+    "visitsToday": 5,
+    "visitorsToday": 5,
+    "viewsTotal": 49,
+    "visitorsTotal": 34,
+    "subscribers": 0,
+    "inflow": {
+     "search": "0%",
+     "sns": "5.1%",
+     "etc": "94.9%"
+    },
+    "categories": {
+     "주식·증시": 8,
+     "AI·개발": 8,
+     "앱개발기": 3,
+     "유튜브 분석기": 2,
+     "뷰포인트": 1,
+     "개발 삽질 노트": 1,
+     "약관·방침": 4
+    },
+    "latestPost": {
+     "id": 24,
+     "publishedAt": "2026-11-30T08:18:00+09:00",
+     "category": "주식·증시"
+    },
+    "note": "카테고리 합계 27로 공개 글 24편과 불일치(화면 표시값 그대로) · 유입 키워드 없음"
+   },
+   "instagram": {
+    "handle": "@tinywow81",
+    "posts": 6,
+    "followers": 0,
+    "following": 0,
+    "reels": {
+     "penguin": {
+      "shortcode": "DgWBU_DvShR",
+      "publishedAt": "2026-11-30T08:34:00+09:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+     },
+     "farmAnimals": {
+      "shortcode": "DgU8jnkP8ti",
+      "publishedAt": "2026-11-29T22:30:00+09:00",
+      "views": 35,
+      "likes": 0,
+      "comments": 0
+     },
+     "eagle": {
+      "shortcode": "DgUCJ5BPsBx",
+      "publishedAt": "2026-11-29T14:00:00+09:00",
+      "views": 190,
+      "likes": 3,
+      "comments": 0
+     },
+     "hippo": {
+      "shortcode": "DgTf4UTv4K9",
+      "publishedAt": "2026-11-29T09:04:00+09:00",
+      "views": 138,
+      "likes": 2,
+      "comments": 0
+     },
+     "lions": {
+      "shortcode": "DgSXwHkPl5g",
+      "publishedAt": "2026-11-28T23:00:00+09:00",
+      "views": 168,
+      "likes": 3,
+      "comments": 0
+     },
+     "panda": {
+      "shortcode": "DgRZmv0v6cs",
+      "publishedAt": "2026-11-28T13:30:00+09:00",
+      "views": 209,
+      "likes": 1,
+      "comments": 0
+     }
+    },
+    "note": "게시물 6편 모두 릴스. 유튜브 쇼츠 재사용 5편 + 직접 제작 1편(독수리). 오늘 08:34 펭귄 릴스 추가(0회 · 게시 30분). 프로필 링크 youtube.com/@TinyWow-m6x"
+   }
   }
  ]
 }
