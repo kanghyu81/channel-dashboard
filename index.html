@@ -1,16 +1,1108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>채널 통합 대시보드</title>
-  <meta name="description" content="유튜브 Tiny Wow · 스레드 @chalddop · 티스토리 달구랩 · 인스타 @tinywow81 4채널 최신 현황">
-  </head>
-<body>
-  <div id="app">불러오는 중…</div>div>
-  <script src="app.js"></script>
-</body>
-</html>html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1220" />
+<meta name="description" content="유튜브 Tiny Wow · 스레드 @chalddop · 티스토리 달구랩 · 인스타 @tinywow81 4채널 최신 현황 통합 대시보드 (2026-12-01 09:10 KST 기준)" />
+<title>채널 통합 대시보드 · 유튜브·스레드·티스토리·인스타</title>
+<style>
+  :root{
+    --bg:#eef1f7;
+    --card:#ffffff;
+    --ink:#151a26;
+    --ink-2:#4d5666;
+    --ink-3:#8a93a4;
+    --line:#e3e7ef;
+    --yt:#ff0033;
+    --th:#111318;
+    --ts:#ff5a00;
+    --ig:#d6249f;
+    --up:#0a8f5b;
+    --down:#d23b3b;
+    --shadow:0 6px 18px rgba(20,28,45,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    padding:0 0 calc(40px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(1200px 420px at 50% -160px, #dfe6f5 0%, rgba(223,230,245,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.5;
+    font-size:15px;
+    word-break:keep-all;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px;}
 
-</body></title>
-  </head>
+  /* ── header ── */
+  header.top{
+    padding:calc(18px + env(safe-area-inset-top)) 0 14px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:700;letter-spacing:.08em;
+    color:#5b6b8c;background:#e2e8f6;border:1px solid #d5ddef;
+    padding:4px 9px;border-radius:999px;
+  }
+  h1{
+    margin:10px 0 4px;font-size:24px;line-height:1.25;letter-spacing:-.02em;
+  }
+  .sub{margin:0;color:var(--ink-2);font-size:13.5px;}
+  .stamp{
+    margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
+    font-size:12px;color:var(--ink-3);
+  }
+  .stamp b{color:var(--ink-2);font-weight:700;}
+
+  /* ── summary strip ── */
+  .summary{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0 16px;
+  }
+  .sum-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:11px 10px 10px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .sum-card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--line));
+  }
+  .sum-card .name{font-size:11.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:4px;}
+  .sum-card .big{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:2px;line-height:1.15;}
+  .sum-card .unit{font-size:11.5px;font-weight:600;color:var(--ink-3);margin-left:2px;}
+  .sum-card .meta{font-size:11px;color:var(--ink-3);margin-top:3px;}
+  .sum-card.yt{--accent:var(--yt);}
+  .sum-card.th{--accent:var(--th);}
+  .sum-card.ts{--accent:var(--ts);}
+  .sum-card.ig{--accent:var(--ig);}
+
+  /* ── tabs ── */
+  .tabs{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:6px;padding:8px 0 8px;
+    background:linear-gradient(180deg,var(--bg) 72%,rgba(238,241,247,.55));
+    backdrop-filter:saturate(140%) blur(6px);
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#fff;
+    color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:700;
+    padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(20,28,45,.05);transition:background .15s,color .15s,border-color .15s;
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .tab:focus-visible{outline:2px solid #5b6b8c;outline-offset:2px;}
+
+  /* ── panels ── */
+  .panel{padding-top:6px;}
+  html.js .panel{display:none;}
+  html.js .panel.active{display:block;animation:fade .18s ease-out;}
+  @keyframes fade{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 15px;margin:0 0 12px;box-shadow:var(--shadow);
+  }
+  .card h2{
+    margin:0 0 10px;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;
+  }
+  .card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent,var(--ink));flex:0 0 auto;}
+  .card h3{margin:16px 0 8px;font-size:13.5px;color:var(--ink-2);letter-spacing:.01em;}
+  .card h3:first-of-type{margin-top:12px;}
+  .lead{color:var(--ink-2);font-size:13.5px;margin:0 0 4px;}
+  .fine{font-size:11.5px;color:var(--ink-3);margin:8px 0 0;line-height:1.55;}
+  .divider{height:1px;background:var(--line);margin:14px 0;}
+
+  /* channel header */
+  .chan{
+    display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:14px;flex:0 0 auto;
+    display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;
+    background:var(--accent,var(--ink));
+  }
+  .chan .who{flex:1 1 150px;min-width:0;}
+  .chan .who .t{font-size:17px;font-weight:800;letter-spacing:-.01em;}
+  .chan .who .h{font-size:12.5px;color:var(--ink-3);margin-top:1px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+    border:1px solid var(--line);background:#f7f9fd;border-radius:999px;padding:7px 12px;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn.solid{background:var(--accent,var(--ink));border-color:var(--accent,var(--ink));color:#fff;}
+
+  /* stat grid */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;}
+  .stat{
+    border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fafbfe;
+  }
+  .stat .k{font-size:11.5px;color:var(--ink-3);font-weight:600;}
+  .stat .v{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:1px;}
+  .stat .v small{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-left:2px;}
+  .stat .d{font-size:11px;color:var(--ink-3);margin-top:2px;}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+    border-radius:999px;padding:2px 7px;line-height:1.5;
+  }
+  .chip.up{color:#08744a;background:#e2f6ec;}
+  .chip.flat{color:#6b7280;background:#f0f2f6;}
+  .chip.warn{color:#9a5b00;background:#fff2dd;}
+  .chip.down{color:#b42318;background:#fde8e6;}
+  .chip.yt{color:#c10028;background:#ffe8ed;}
+  .chip.th{color:#22252c;background:#eceef2;}
+  .chip.ts{color:#b83e00;background:#ffede2;}
+  .chip.ig{color:#a3187a;background:#fde9f5;}
+
+  /* lists */
+  ul.clean{list-style:none;margin:0;padding:0;}
+  ul.clean li{padding:9px 0;border-bottom:1px dashed var(--line);}
+  ul.clean li:last-child{border-bottom:0;padding-bottom:0;}
+  a.row{
+    display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;
+  }
+  a.row:active{opacity:.7;}
+  .rank{
+    flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    font-size:11px;font-weight:800;background:#eef1f7;color:var(--ink-2);margin-top:1px;
+  }
+  .rank.top{background:var(--accent,#111);color:#fff;}
+  .row .body{flex:1;min-width:0;}
+  .row .tl{font-size:13.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;}
+  .row .mt{font-size:11.5px;color:var(--ink-3);margin-top:2px;display:flex;flex-wrap:wrap;gap:2px 8px;}
+  .row .mt b{color:var(--ink-2);font-weight:700;}
+  .row .mt code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10.5px;background:#f0f2f6;color:#3c4453;padding:1px 4px;border-radius:4px;word-break:break-all;
+  }
+  .views{
+    flex:0 0 auto;text-align:right;font-size:13px;font-weight:800;color:var(--ink);
+    font-variant-numeric:tabular-nums;padding-left:4px;
+  }
+  .views small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3);}
+
+  /* bars */
+  .barlist{display:grid;gap:9px;margin-top:6px;}
+  .bar{display:grid;grid-template-columns:1fr auto;gap:2px 8px;}
+  .bar .lab{font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bar .val{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .bar .track{grid-column:1 / -1;height:7px;border-radius:99px;background:#eef1f7;overflow:hidden;}
+  .bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent,#333),color-mix(in srgb,var(--accent,#333) 62%,#fff));}
+  @supports not (background: color-mix(in srgb,#000 50%,#fff)){
+    .bar .fill{background:var(--accent,#333);}
+  }
+
+  /* timeline */
+  .timeline{position:relative;margin:4px 0 0;padding:0 0 0 66px;list-style:none;}
+  .timeline::before{
+    content:"";position:absolute;left:47px;top:8px;bottom:8px;width:2px;background:var(--line);
+  }
+  .timeline li{position:relative;padding:9px 0;}
+  .timeline .time{
+    position:absolute;left:-66px;top:9px;width:40px;text-align:right;
+    font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  .timeline .pin{
+    position:absolute;left:-23px;top:13px;width:13px;height:13px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--line);box-shadow:0 0 0 3px #fff;
+  }
+  .timeline li.next .pin{border-color:var(--ink);}
+  .timeline li.yt .pin{border-color:var(--yt);} .timeline li.th .pin{border-color:var(--th);} .timeline li.ts .pin{border-color:var(--ts);} .timeline li.ig .pin{border-color:var(--ig);}
+  .timeline .what{font-size:13.5px;font-weight:700;}
+  .timeline .det{font-size:11.5px;color:var(--ink-3);margin-top:1px;}
+
+  /* svg chart */
+  .chartbox{margin-top:6px;}
+  .chartbox svg{width:100%;height:auto;display:block;overflow:visible;}
+  .legend{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);margin-top:2px;}
+
+  /* misc */
+  .note{
+    display:flex;gap:9px;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;
+    padding:10px 11px;font-size:12.5px;color:var(--ink-2);margin-top:10px;
+  }
+  .note .ic{flex:0 0 auto;font-size:14px;line-height:1.3;}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:12.5px;margin:0;}
+  .kv dt{color:var(--ink-3);font-weight:600;}
+  .kv dd{margin:0;font-weight:700;color:var(--ink);}
+  footer.foot{margin:18px 0 0;text-align:center;font-size:11px;color:var(--ink-3);line-height:1.7;}
+  footer.foot a{color:var(--ink-3);}
+  .totop{
+    display:block;margin:14px auto 0;width:max-content;font-size:12px;color:var(--ink-2);
+    text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;
+  }
+  @media (max-width:360px){
+    body{font-size:14.5px;}
+    h1{font-size:21px;}
+    .sum-card .big{font-size:18px;}
+    .sum-card .name{font-size:10.5px;}
+    .stats{grid-template-columns:1fr;}
+  }
+  @media (min-width:600px){
+    .stats{grid-template-columns:repeat(4,1fr);}
+    .summary{gap:12px;grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top" id="top">
+    <span class="eyebrow">CHANNEL OPS</span>
+    <h1>채널 통합 대시보드</h1>
+    <p class="sub">유튜브 <b>@TinyWow-m6x</b> · 스레드 <b>@chalddop</b> · 티스토리 <b>달구랩</b> · 인스타 <b>@tinywow81</b></p>
+    <div class="stamp">
+      <span>기준 시각 <b>2026-12-01 09:10 KST</b></span>
+      <span>·</span>
+      <span>실제 공개 페이지 확인값</span>
+      <span>·</span>
+      <span>직전 11/30 22:38</span>
+    </div>
+  </header>
+
+  <!-- summary strip -->
+  <section class="summary" aria-label="채널 핵심 지표 요약">
+    <div class="sum-card yt">
+      <div class="name">▶️ 유튜브</div>
+      <div class="big">44<span class="unit">구독자</span></div>
+      <div class="meta">영상 38개 · 총 24,931회</div>
+    </div>
+    <div class="sum-card th">
+      <div class="name">🧵 스레드</div>
+      <div class="big">10<span class="unit">팔로워</span></div>
+      <div class="meta">30일 36,620회 · 밤 4명 늘어</div>
+    </div>
+    <div class="sum-card ts">
+      <div class="name">📝 티스토리</div>
+      <div class="big">26<span class="unit">공개 글</span></div>
+      <div class="meta">임시저장 6 · 오늘 조회 3</div>
+    </div>
+    <div class="sum-card ig">
+      <div class="name">📸 인스타</div>
+      <div class="big">9<span class="unit">릴스</span></div>
+      <div class="meta">수달 26회 · 판다 209회</div>
+    </div>
+  </section>
+
+  <!-- tabs -->
+  <div class="tabs" role="tablist" aria-label="채널별 보기">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-panel="overview">📊 전체 요약</button>
+    <button class="tab" role="tab" id="tab-youtube" aria-controls="panel-youtube" aria-selected="false" data-panel="youtube">▶️ 유튜브</button>
+    <button class="tab" role="tab" id="tab-threads" aria-controls="panel-threads" aria-selected="false" data-panel="threads">🧵 스레드</button>
+    <button class="tab" role="tab" id="tab-tistory" aria-controls="panel-tistory" aria-selected="false" data-panel="tistory">📝 티스토리</button>
+    <button class="tab" role="tab" id="tab-instagram" aria-controls="panel-instagram" aria-selected="false" data-panel="instagram">📸 인스타그램</button>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+
+    <div class="card">
+      <h2><span class="dot"></span>한눈에 보는 4채널</h2>
+
+      <h3>▶️ 유튜브 — 영상 38개, 총 조회수 24,931회 · 구독자는 44명으로 회복</h3>
+      <p class="lead">밤 23:30 쇼츠 <b>Langur Babies</b>(146회)가 추가돼 영상이 37 → <b>38개</b>, 채널 총 조회수는 <b>24,568 → 24,931회</b>(+363)가 됐습니다. 어제 줄었던 <b>구독자가 43 → 44명</b>으로 하루 만에 회복했습니다. 기존 편에서는 19:00 <b>Raccoons</b>가 163 → <b>263회</b>(+100)로 밤 사이 가장 많이 늘었고, <b>Meerkat</b>은 43 → 41회로 집계가 정정됐습니다.</p>
+      <p class="fine">1천 회 이상 쇼츠는 <b>15편</b> 그대로, 최고는 사자 <b>1.9천 회</b>입니다. 롱폼 7편 합계 <b>267회</b>(+11) + 쇼츠 31편 약 <b>24,416회</b>(+131) = <b>24,683회</b>로, 채널 정보란(24,931회)과 차이가 248회입니다(밤 27회). 영상별 값은 조회 반영이 늦어 채널 정보란보다 작게 나오는 것으로, 추이는 영상별 값 기준으로 봅니다.</p>
+
+      <div class="divider"></div>
+
+      <h3>🧵 스레드 — 팔로워 6 → 10명, 30일 조회수 3.6만 회</h3>
+      <p class="lead">하룻밤 사이 팔로워가 <b>6 → 10명</b>(+4)이 됐고, 30일 조회수는 <b>26,926 → 36,620회</b>(+9,694), 조회한 사람 <b>22,020 → 29,531명</b>(+7,511), 반응 <b>170 → 221개</b>(+51)입니다. 순 팔로워도 +5로 늘었고 프로필 표시 조회수는 2.6만 → <b>3.6만</b>이 됐습니다.</p>
+      <p class="fine">오늘 08:00 타래는 1시간에 <b>24회</b>·조회한 사람 16명·답글 1개로 어제 08:00(32회)보다 낮게 출발했습니다. 어제 타래는 <b>22:00 88회</b>(14 → +74) · <b>19:00 79회</b>(46 → +33, 답글 8) · <b>08:00 32회</b>(30 → +2)로 마감했고, 밤 타래가 8시간 만에 6배 넘게 늘었습니다.</p>
+
+      <div class="divider"></div>
+
+      <h3>📝 티스토리 — 공개 글 26편, 검색 유입 키워드가 처음 잡혔습니다</h3>
+      <p class="lead">08:19 <b>26번 글</b>(주식·증시, 코스피 전망·삼성전자 19.4만·원달러 1,324원 장전 체크포인트)이 공개돼 공개 글이 <b>26편</b>이 됐습니다(주식·증시 8 → 9). 임시저장은 <b>6편</b> 그대로입니다.</p>
+      <p class="fine">오늘 조회 <b>3</b>·방문자 <b>3</b>(어제 같은 시간보다 -5), 어제(11/30) <b>8·8</b>, 누적 조회 <b>55</b>·방문자 <b>40</b>(밤 52·37)입니다. 유입은 검색 <b>2건</b>(다음 2)·직접 1건이고, <b>유입 키워드 ‘삼성전자 야간선물’ 2회</b>가 처음 잡혔습니다. 관리자 인기글은 11/27 글 2회 · 26번 글 1회입니다.</p>
+
+      <div class="divider"></div>
+
+      <h3>📸 인스타그램 — 릴스 9편, 수달 편이 32분에 26회</h3>
+      <p class="lead">08:33 <b>수달</b> 릴스(26회·32분)가 올라가 게시물이 <b>9편</b>이 됐습니다. 밤사이 부엉이가 0 → <b>5회</b>, 제작 쇼츠 2호 사자가 117 → <b>142회</b>(+25)로 움직였습니다. 조회는 <b>판다 209</b> · <b>독수리 194</b> · 아시아사자 <b>168</b> · 제작 사자 <b>142</b> · 하마 <b>138</b> · 농장 동물 <b>37</b> · 수달 <b>26</b> · 부엉이 <b>5</b> · <b>펭귄 0</b> 순이고, 좋아요 합 <b>10개</b>, 팔로워 <b>0명</b>입니다.</p>
+      <p class="fine"><b>펭귄 릴스는 24시간이 지나도 0회</b>입니다. 같은 재사용 편인 수달이 32분에 26회, 부엉이가 10시간 반에 5회를 받은 것과 대비돼 계정 문제는 아니고 그 편만 노출에서 빠진 것으로 보입니다. 제작 쇼츠 2호 사자는 18시간에 142회로 1호(57시간 194회)보다 빠릅니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>오늘(12/1) 자동화 타임라인</h2>
+      <p class="lead">지금 09:10 — 오늘 아침 회차가 모두 나갔습니다(스레드 08:00 · 티스토리 08:19 · 인스타 08:33). 다음은 <b>19:00 스레드 → 20:35 티스토리 → 22:00 스레드 → 22:30 인스타</b>이고, 22:30에 대시보드 밤 갱신이 있습니다.</p>
+      <ul class="timeline">
+        <li class="th">
+          <span class="time">08:00</span><span class="pin"></span>
+          <div class="what">스레드 아침 타래 <span class="chip th">2편</span> <span class="chip up">✓ 발행 · 1시간 24회</span></div>
+          <div class="det"><a href="https://www.threads.com/@chalddop/post/DgYiij0EqaO" target="_blank" rel="noopener">아침 타래</a> · 앤트로픽 15.86% 급등·나스닥 +1.45%·엔비디아 GPU 추적 카드 · 조회한 사람 16명 · 답글 1 · 조회 출처 검색 64%</div>
+        </li>
+        <li class="ts">
+          <span class="time">08:19</span><span class="pin"></span>
+          <div class="what">티스토리 아침 글 <span class="chip ts">주식·증시</span> <span class="chip up">✓ 완료</span></div>
+          <div class="det"><a href="https://dalgulab.tistory.com/26" target="_blank" rel="noopener">26번 글</a> · 코스피 전망·삼성전자 19.4만·원달러 환율 1,324원 장전 체크포인트 · 오늘 조회 1회</div>
+        </li>
+        <li class="ig">
+          <span class="time">08:33</span><span class="pin"></span>
+          <div class="what">인스타 릴스 <b>수달</b> <span class="chip ig">릴스</span> <span class="chip up">✓ 게시 32분 · 26회</span></div>
+          <div class="det"><a href="https://www.instagram.com/reel/DgYmBtBv_9w/" target="_blank" rel="noopener">DgYmBtBv_9w</a> · 유튜브 'Why Do Sea Otters Hold HANDS?' 재사용 · 9번째 릴스</div>
+        </li>
+        <li class="yt">
+          <span class="time">23:30</span><span class="pin"></span>
+          <div class="what">유튜브 쇼츠 <b>Langur Babies</b> <span class="chip yt">쇼츠</span> <span class="chip up">✓ 공개 · 9시간 146회</span></div>
+          <div class="det">영상 37 → 38개 · 어제 밤 회차(스레드 22:00 · 티스토리 20:35 · 인스타 22:31)까지 모두 나간 뒤 올라온 편</div>
+        </li>
+        <li>
+          <span class="time">09:10</span><span class="pin"></span>
+          <div class="what">대시보드 자동 갱신 (아침) <span class="chip up">✓ 완료</span></div>
+          <div class="det">4채널 최신값 반영 — 유튜브 44명·24,931회 / 스레드 10명·36,620회 / 티스토리 26편 / 인스타 9편</div>
+        </li>
+        <li class="th">
+          <span class="time">09:30 · 13:30</span><span class="pin"></span>
+          <div class="what">스레드 댓글 소통 1·2회차 <span class="chip flat">예정</span></div>
+          <div class="det">인기 글 3곳 + 우리 글 대댓글 · 어제 세 회차 뒤 팔로워가 6 → 10명으로 늘어난 루틴</div>
+        </li>
+        <li class="th">
+          <span class="time">19:00</span><span class="pin"></span>
+          <div class="what">스레드 저녁 타래 <span class="chip th">2편</span> <span class="chip flat">예정</span></div>
+          <div class="det">오늘 장 마감 정리 · 어제 저녁 타래가 79회·답글 8개로 반응 최다</div>
+        </li>
+        <li class="ts">
+          <span class="time">20:35</span><span class="pin"></span>
+          <div class="what">티스토리 저녁 글 <span class="chip ts">AI·개발</span> <span class="chip flat">예정</span></div>
+          <div class="det">27번 글 · AI 뉴스 + 실전 코딩 팁 + GitHub 트렌딩</div>
+        </li>
+        <li class="ig">
+          <span class="time">22:30</span><span class="pin"></span>
+          <div class="what">인스타 두 번째 릴스 <span class="chip ig">릴스</span> <span class="chip flat">예정</span></div>
+          <div class="det">오후/밤 제작 편 또는 재사용 편 · 어제는 22:31 부엉이를 올렸고 10시간 반에 5회</div>
+        </li>
+        <li class="next">
+          <span class="time">다음</span><span class="pin"></span>
+          <div class="what">12/1 19:00 스레드 → 20:35 티스토리 → 22:00 스레드 → 22:30 인스타 <span class="chip flat">예정</span></div>
+          <div class="det">인스타 하루 2회(오전 재사용 · 오후/밤) · 티스토리 임시저장 6편은 12:00 회차부터 1편씩 승격 예정</div>
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2><span class="dot"></span>오늘·내일 먼저 손볼 것 3가지</h2>
+      <ul class="clean">
+        <li>
+          <div class="row"><span class="rank top">1</span>
+            <div class="body">
+              <div class="tl">스레드 팔로워가 하룻밤에 4명 늘었습니다 (6 → 10명)</div>
+              <div class="mt">어제 댓글 소통 3회차 뒤 순 팔로워 +5 · 30일 조회수도 26,926 → <b>36,620회</b>(+9,694)로 최대 증가 → 오늘 09:30·13:30·21:00 세 회차를 그대로 돌리고, 어제 저녁 타래에 달린 답글 8개에 대댓글로 이어가기</div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="row"><span class="rank top">2</span>
+            <div class="body">
+              <div class="tl">인스타 펭귄 릴스만 24시간째 0회입니다</div>
+              <div class="mt">08:34 게시한 펭귄만 조회 <b>0회</b> · 같은 재사용 편인 수달은 32분에 26회 · 부엉이는 10시간 반에 5회 → 계정 문제는 아니고 그 편만 노출에서 빠졌다는 뜻이니, 같은 영상으로 다시 올릴지(첫 프레임·캡션 교체) 판단</div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="row"><span class="rank top">3</span>
+            <div class="body">
+              <div class="tl">티스토리 오늘 조회 3회(-5)지만 검색 유입 키워드가 처음 잡혔습니다</div>
+              <div class="mt">공개 <b>26편</b> · 오늘 유입은 검색 2건(다음 2)에 '삼성전자 야간선물' 키워드 2회 · 어제 8회 → 오늘 3회로 줄어든 건 새 글 노출이 늦은 탓일 수 있으니 → 26번 글 제목 키워드(코스피 전망·삼성전자·원달러)의 색인·검색 노출을 확인</div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= YOUTUBE ================= -->
+  <section class="panel" id="panel-youtube" role="tabpanel" aria-labelledby="tab-youtube">
+    <div class="card" style="--accent:var(--yt)">
+      <div class="chan">
+        <div class="avatar">▶</div>
+        <div class="who">
+          <div class="t">Tiny Wow</div>
+          <div class="h">@TinyWow-m6x · 대한민국 · 가입 2026.11.22</div>
+        </div>
+        <a class="btn solid" href="https://www.youtube.com/@TinyWow-m6x" target="_blank" rel="noopener">채널 열기 ↗</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">구독자</div><div class="v">44<small>명</small></div><div class="d"><span class="chip up">▲ +1</span> 밤 43 <b>→ 44명 회복</b></div></div>
+        <div class="stat"><div class="k">동영상</div><div class="v">38<small>개</small></div><div class="d"><span class="chip up">▲ +1</span> 23:30 쇼츠 Langur</div></div>
+        <div class="stat"><div class="k">채널 총 조회수</div><div class="v">24,931<small>회</small></div><div class="d"><span class="chip up">▲ +363</span> 밤 24,568회</div></div>
+        <div class="stat"><div class="k">1천 회 이상 쇼츠</div><div class="v">15<small>편</small></div><div class="d"><span class="chip flat">변동 없음</span> 최고 1.9천 회</div></div>
+      </div>
+
+      <div class="note">
+        <span class="ic">🏷️</span>
+        <span>브랜딩은 실제 반영되어 있습니다 — 채널 배너(크림색 “Tiny Wow”, 수달·미어캣·로켓 일러스트)와 소개글 <b>“작은 순간, 큰 와우! ✨”</b>, 프로필 사진까지 적용 완료.</span>
+      </div>
+      <p class="fine">
+        바로가기 ·
+        <a href="https://www.youtube.com/@TinyWow-m6x/videos" target="_blank" rel="noopener">동영상</a> ·
+        <a href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener">Shorts</a> ·
+        <a href="https://www.youtube.com/@TinyWow-m6x/about" target="_blank" rel="noopener">정보</a>
+      </p>
+    </div>
+
+    <div class="card" style="--accent:var(--yt)">
+      <h2><span class="dot"></span>롱폼 7편</h2>
+      <ul class="clean">
+        <li>
+          <a class="row" href="https://www.youtube.com/@TinyWow-m6x/videos" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">The Volcano So Loud It Was Heard 4,800 km Away: Krakatoa 1883</div>
+              <div class="mt">1일 전 공개 · 10분 1초 · 하루 만에 <b>10회</b> (변동 없음)</div>
+            </div>
+            <div class="views">10<small>조회수</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.youtube.com/watch?v=iwNIrg-hPgY" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Voyager's Golden Record: Earth's Message, Now One Light-Day Away</div>
+              <div class="mt">하루 전 공개 · <b>14회</b> (변동 없음)</div>
+            </div>
+            <div class="views">14<small>조회수</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.youtube.com/watch?v=RtHXEks84xk" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">The Zookeeper Who Raised a Baby Polar Bear: The True Story of Knut</div>
+              <div class="mt">6분 50초 · 나흘 전 공개 · 7 → <b>8회</b> (+1)</div>
+            </div>
+            <div class="views">8<small>조회수</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.youtube.com/watch?v=F1skKHcRPnY" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">The Loyal Dog Who Waited Almost 10 Years: The True Story of Hachiko</div>
+              <div class="mt">6분 50초 · 5일 전 업로드 · 114 → <b>124</b> (+10, 롱폼 중 최다 증가)</div>
+            </div>
+            <div class="views">124<small>조회수</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.youtube.com/watch?v=0-yyuNBaeeU" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">The Bear Who Joined an Army: The True Story of Wojtek</div>
+              <div class="mt">8분 8초 · 6일 전 업로드 · 37 → <b>39</b> (+2)</div>
+            </div>
+            <div class="views">39<small>조회수</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.youtube.com/watch?v=5WHMnGVS0rI" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">세계의 야생동물 🐻🐯🐼 | 미국 · 인도 · 중국 · 일본</div>
+              <div class="mt">2분 29초 · 8일 전 · 42 → <b>43회</b> (+1)</div>
+            </div>
+            <div class="views">43<small>조회수</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.youtube.com/watch?v=MYGjdsaCqks" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">보기만 해도 웃음 나는 귀여운 동물들 🥰 | 아기 들소, 판다, 레서판다, 나라 사슴, 고양이 섬</div>
+              <div class="mt">2분 23초 · 8일 전 · <b>29회</b> (변동 없음)</div>
+            </div>
+            <div class="views">29<small>조회수</small></div>
+          </a>
+        </li>
+      </ul>
+      <p class="fine">롱폼 7편 합계 <b>267회</b>(하치코 124 · 야생동물 43 · 보이텍 39 · 귀여운 동물 29 · 보이저 14 · 크라카토아 10 · Knut 8). 하룻밤 사이 11회 늘었고 그중 10회가 하치코입니다. 하치코는 5일 전 올린 편인데도 롱폼 조회의 절반 가까이를 가져가고, Knut은 엿여섯째 하루 한두 회씩만 늘고 있습니다.</p>
+    </div>
+    <div class="card" style="--accent:var(--yt)">
+      <h2><span class="dot"></span>쇼츠 조회수 순위</h2>
+      <div class="barlist">
+        <div class="bar"><span class="lab">India Almost Lost Its Wild Lions. Now There Are 891 🦁 <b style="color:#08744a">최고</b></span><span class="val">1,989</span><div class="track"><div class="fill" style="width:100.0%"></div></div></div>
+        <div class="bar"><span class="lab">아기 하마, 거북이 엄마를 만나다</span><span class="val">1,700</span><div class="track"><div class="fill" style="width:85.5%"></div></div></div>
+        <div class="bar"><span class="lab">곰·호랑이·판다·온천 원숭이</span><span class="val">1,700</span><div class="track"><div class="fill" style="width:85.5%"></div></div></div>
+        <div class="bar"><span class="lab">Cats Make Biscuits for 4 Reasons 🍞</span><span class="val">1,338</span><div class="track"><div class="fill" style="width:67.3%"></div></div></div>
+        <div class="bar"><span class="lab">Why Do Penguins Waddle? 🐧</span><span class="val">1,300</span><div class="track"><div class="fill" style="width:65.4%"></div></div></div>
+        <div class="bar"><span class="lab">Baby Farm Animals: Only ONE Comes Home</span><span class="val">1,300</span><div class="track"><div class="fill" style="width:65.4%"></div></div></div>
+        <div class="bar"><span class="lab">인사하는 사슴·느긋한 판다·고양이 섬</span><span class="val">1,200</span><div class="track"><div class="fill" style="width:60.3%"></div></div></div>
+        <div class="bar"><span class="lab">Snow Cat or Couch Cat?</span><span class="val">1,100</span><div class="track"><div class="fill" style="width:55.3%"></div></div></div>
+        <div class="bar"><span class="lab">Why Do Sea Otters Hold HANDS?</span><span class="val">1,100</span><div class="track"><div class="fill" style="width:55.3%"></div></div></div>
+        <div class="bar"><span class="lab">4 Baby Animals: Guess What They Grow Into 🤔</span><span class="val">1,100</span><div class="track"><div class="fill" style="width:55.3%"></div></div></div>
+      </div>
+
+      <h3>1,000 안팎 (반올림 표시)</h3>
+      <ul class="clean">
+        <li><a class="row" href="https://www.youtube.com/shorts/EZjTxRCI5s4" target="_blank" rel="noopener"><div class="body"><div class="tl">Why Your Dog Follows You EVERYWHERE 🐶</div><div class="mt">동물·감성 · 1,000 → <b>1,021</b> (+21)</div></div><div class="views">1,021<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/G5vWxZ_IYMY" target="_blank" rel="noopener"><div class="body"><div class="tl">What Elephants Do When a Friend Is Scared 🐘</div><div class="mt">동물·감성 · 1,000 → 1,000 (변동 없음)</div></div><div class="views">1,000<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/WbxaqkQ_2Ow" target="_blank" rel="noopener"><div class="body"><div class="tl">An Old Dog's Day: Slower, Grayer, Still Yours</div><div class="mt">동물·감성 · 1,000 → 1,000 (변동 없음)</div></div><div class="views">1,000<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Do Dogs Only Love You for Food? Scientists Checked 🐶</div><div class="mt">동물·호기심 · 1,000 → 1,000 (변동 없음)</div></div><div class="views">1,000<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Owls Can't Move Their Eyes</div><div class="mt">동물·호기심 · 1,100 → 1,100 (반올림 표시)</div></div><div class="views">1,100<small>조회수</small></div></a></li>
+      </ul>
+
+      <h3>그 아래</h3>
+      <ul class="clean">
+        <li><a class="row" href="https://www.youtube.com/shorts/Afv-LoX8MtM" target="_blank" rel="noopener"><div class="body"><div class="tl">Goldfish Remember for MONTHS, Not 3 Seconds 🐟</div><div class="mt">동물·호기심 · 956 → <b>957</b> (+1)</div></div><div class="views">957<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Red Panda vs Giant Panda: Only ONE Is a Bear 🐼</div><div class="mt">이틀 전 공개 · 937 → <b>939</b> (+2)</div></div><div class="views">939<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/9yt1Q3Fck5I" target="_blank" rel="noopener"><div class="body"><div class="tl">He Raised a Baby Polar Bear by Hand 🐻‍❄️</div><div class="mt">Knut 소재 · 790 → <b>792</b> (+2)</div></div><div class="views">792<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/QsxFXaMPWs4" target="_blank" rel="noopener"><div class="body"><div class="tl">Dolphins Tell These Fishermen When to Throw 🐬</div><div class="mt">동물·이색 사실 · 772 (변동 없음)</div></div><div class="views">772<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">A Squirrel's Secret Job: Planting Trees by Accident 🐿️</div><div class="mt">3일 전 공개 · 725 (변동 없음)</div></div><div class="views">725<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/S6CyNmiZtI0" target="_blank" rel="noopener"><div class="body"><div class="tl">This Bear Was a Real Soldier 🐻</div><div class="mt">보이텍 숏츠 · 344 (변동 없음)</div></div><div class="views">344<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/geeJJ3JXMP4" target="_blank" rel="noopener"><div class="body"><div class="tl">He Waited at the Station for Almost 10 Years 🐕</div><div class="mt">하치코 숏츠 · 333 (변동 없음)</div></div><div class="views">333<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Why Do Raccoons Dunk Their Food? Wet Paws Feel MORE 🦝</div><div class="mt">11/30 10:00 공개 · 163 → <b>263</b> (+100, 밤사이 최대 증가)</div></div><div class="views">263<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Langur Babies Get a Whole Team of Babysitters 🐒 <b style="color:#08744a">NEW</b></div><div class="mt">11/30 <b>23:30 공개</b> · 9시간에 <b>146회</b>로 출발</div></div><div class="views">146<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/GSV8WaBYgsA" target="_blank" rel="noopener"><div class="body"><div class="tl">Peacocks Have ZERO Blue Pigment 🦚</div><div class="mt">3일 전 공개 · 142 → <b>144</b> (+2)</div></div><div class="views">144<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">India Lost Its Moon Lander. Then It Tried AGAIN 🌕</div><div class="mt">11/29 23:30 공개 · 60 → <b>80회</b> (+20)</div></div><div class="views">80<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/shorts/O05AmUV3eEU" target="_blank" rel="noopener"><div class="body"><div class="tl">6 Baby Animals. You Can Keep Only ONE 😳</div><div class="mt">동물·선택형 · 53 (변동 없음)</div></div><div class="views">53<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Meerkat for a Day: Sunbath, Bugs, Guard Duty ☀️</div><div class="mt">11/30 13:00 공개 · 43 → <b>41</b> (집계 정정)</div></div><div class="views">41<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">The Record We Sent to the Stars in 1977</div><div class="mt">보이저 롱폼 연계 · 14 → <b>20</b> (+6)</div></div><div class="views">20<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">Cliff Climbers Ranked: No. 1 Even Climbs a DAM 🐐</div><div class="mt">4 → <b>5</b> (+1)</div></div><div class="views">5<small>조회수</small></div></a></li>
+        <li><a class="row" href="https://www.youtube.com/@TinyWow-m6x/shorts" target="_blank" rel="noopener"><div class="body"><div class="tl">This Volcano Was Heard 4,800 km Away 🌋</div><div class="mt">11/30 09:30 공개 · 1 → <b>2회</b></div></div><div class="views">2<small>조회수</small></div></a></li>
+      </ul>
+      <p class="fine">공개 쇼츠 31편 합계 약 <b>24,416회</b>(롱폼 포함 약 <b>24,683회</b>), 채널 총 조회수 <b>24,931회</b>와 차이 <b>248회</b>입니다(밤 27회). 밤사이 새로 올린 편은 <b>Langur Babies 146회</b>(9시간)이고, 기존 편에서는 <b>Raccoons 163 → 263</b>(+100) · <b>달 착륙선 60 → 80</b>(+20) · <b>Record 14 → 20</b>이 가장 많이 늘었습니다. 공개 쇼츠 31편 = 영상 38 − 롱폼 7.</p>
+    </div>
+    <div class="card" style="--accent:var(--yt)">
+      <h2><span class="dot"></span>준비된 자산 · 다음 할 일</h2>
+      <h3>이미 만들어 둔 것</h3>
+      <dl class="kv">
+        <dt>범용 배너</dt><dd><code>downloads/tinywow-banner-general.png</code> (2560×1440)</dd>
+        <dt>썸네일 3종</dt><dd><code>tinywow-thumb-pack-1.png</code> · <code>-2.png</code> · <code>-3.png</code></dd>
+        <dt>대본 3편</dt><dd><code>downloads/tinywow-scripts-pack-2026-11-24.md</code><br>① 문어 심장 3개·파란 피(숏츠) ② 체커 그림자 착시(숏츠) ③ 작은 경이로움 5가지(롱폼 3분)</dd>
+        <dt>영상 원본</dt><dd><code>downloads/tinywow-panda-shorts-2026-11-27.mp4</code>(인스타 판다 릴스) · <code>downloads/tinywow-eagle-shorts-2026-11-28.mp4</code>(인스타 독수리 릴스)</dd>
+        <dt>소개글·고정 댓글</dt><dd>범용 소개글 반영 완료 · 고정 댓글 템플릿 3종(선택형·호기심형·문화/스토리형)</dd>
+      </dl>
+      <h3>다음 할 일</h3>
+      <ul class="clean">
+        <li><div class="row"><span class="rank top">1</span><div class="body"><div class="tl">롱폼으로 가는 동선 만들기</div><div class="mt">롱폼 7편 <b>267회</b> vs 쇼츠 31편 <b>24,416회</b>(1%) · 하치코 롱폼이 혼자 124회를 가져가는 중 → 쇼츠 설명란·고정 댓글에서 그 하치코 롱폼으로 바로 보내기</div></div></div></li>
+        <li><div class="row"><span class="rank top">2</span><div class="body"><div class="tl">Raccoons가 밤새 100회 늘었습니다</div><div class="mt">올리고 20시간에 263회로 사자 1,989 · 하마 1,700을 잇는 상위권 길목 · 질문 + 반전 구성이 통한 편 → 같은 구조를 다음 동물 소재에도 적용</div></div></div></li>
+        <li><div class="row"><span class="rank top">3</span><div class="body"><div class="tl">Langur Babies 첫 24시간 보기</div><div class="mt">23:30 공개 · 9시간에 <b>146회</b>로 시작 · 어제 달 착륙선(53 → 80회/2일) 같은 속도 → 오늘 밤까지 200회를 넘면 새 소재 유지, 못 넘으면 첫 3초·제목 교체</div></div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= THREADS ================= -->
+  <section class="panel" id="panel-threads" role="tabpanel" aria-labelledby="tab-threads">
+    <div class="card" style="--accent:var(--th)">
+      <div class="chan">
+        <div class="avatar">🧵</div>
+        <div class="who">
+          <div class="t">도깨비</div>
+          <div class="h">@chalddop · AI · 코인 · 주식 매일 3번 (08·19·22시)</div>
+        </div>
+        <a class="btn solid" href="https://www.threads.com/@chalddop" target="_blank" rel="noopener">프로필 열기 ↗</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">팔로워</div><div class="v">10<small>명</small></div><div class="d"><span class="chip up">▲ +4</span> 밤 6명 → 프로필 표시 3.6만 조회</div></div>
+        <div class="stat"><div class="k">30일 조회수</div><div class="v">36,620<small>회</small></div><div class="d"><span class="chip up">▲ +9,694</span> 밤 26,926</div></div>
+        <div class="stat"><div class="k">조회한 사람</div><div class="v">29,531<small>명</small></div><div class="d"><span class="chip up">▲ +7,511</span> 밤 22,020</div></div>
+        <div class="stat"><div class="k">반응</div><div class="v">221<small>개</small></div><div class="d"><span class="chip up">▲ +51</span> 밤 170 · 순 팔로워 +5</div></div>
+      </div>
+      <p class="fine">30일 인사이트를 로그인 세션에서 직접 확인한 값입니다. 밤사이 세 값이 모두 크게 올랐고(+9,694 / +7,511 / +51), <b>팔로워가 6 → 10명</b>으로 늘었습니다. 조회한 사람 유형은 <b>팔로워 8명 / 팔로워 아닌 사람 2.9만명</b>, 국가는 <b>대한민국 92%</b> · 미국 3% · 캐나다·일본·호주 각 1%입니다. 인기 관심사는 AI Threads 539 · Investing 271 · Crypto 134 순입니다.</p>
+
+      <h3>30일 조회수 추이 (관찰 기록)</h3>
+      <div class="chartbox">
+        <svg viewBox="0 0 600 170" role="img" aria-label="30일 조회수 추이: 463 → 1,023 → 1,458 → 2,277 → 4,821 → 5,481 → 6,038 → 6,588 → 6,709 → 7,107 → 10,769 → 12,485 → 14,898 → 17,421 → 18,782 → 23,649 → 26,926 → 36,620">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#111318" stop-opacity=".16"/>
+              <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="140" x2="600" y2="140" stroke="#e3e7ef" stroke-width="1"/>
+          <path d="M0,140 L0.0,138.5 L35.3,136.7 L70.6,135.2 L105.9,132.6 L141.2,124.3 L176.5,122.1 L211.8,120.3 L247.1,118.5 L282.4,118.1 L317.6,116.8 L352.9,104.9 L388.2,99.3 L423.5,91.4 L458.8,83.2 L494.1,78.7 L529.4,62.8 L564.7,52.1 L600.0,20.5 L600.0,140.0 Z" fill="url(#g1)"/>
+          <polyline points="0.0,138.5 35.3,136.7 70.6,135.2 105.9,132.6 141.2,124.3 176.5,122.1 211.8,120.3 247.1,118.5 282.4,118.1 317.6,116.8 352.9,104.9 388.2,99.3 423.5,91.4 458.8,83.2 494.1,78.7 529.4,62.8 564.7,52.1 600.0,20.5" fill="none" stroke="#111318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="0.0" cy="138.5" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="35.3" cy="136.7" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="70.6" cy="135.2" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="105.9" cy="132.6" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="141.2" cy="124.3" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="176.5" cy="122.1" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="211.8" cy="120.3" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="247.1" cy="118.5" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="282.4" cy="118.1" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="317.6" cy="116.8" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="352.9" cy="104.9" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="388.2" cy="99.3" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="423.5" cy="91.4" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="458.8" cy="83.2" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="494.1" cy="78.7" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="529.4" cy="62.8" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="564.7" cy="52.1" r="4" fill="#fff" stroke="#111318" stroke-width="3"/>
+          <circle cx="600.0" cy="20.5" r="4.5" fill="#111318" stroke="#111318" stroke-width="3"/>
+          <g font-size="12.5" font-weight="700" fill="#4d5666" font-family="inherit" text-anchor="middle">
+            <text x="2.0" y="130.2" text-anchor="start">463</text>
+            <text x="141.2" y="116.0" text-anchor="middle">4,821</text>
+            <text x="282.4" y="109.8" text-anchor="middle">6,709</text>
+            <text x="423.5" y="83.1" text-anchor="middle">14,898</text>
+            <text x="592" y="7.5" fill="#111318" text-anchor="end">36,620</text>
+          </g>
+        </svg>
+        <div class="legend"><span>22밤</span><span>23아침</span><span>23밤</span><span>24오후</span><span>25·06</span><span>25·11</span><span>25·22</span><span>26·09</span><span>26·22</span><span>27·09</span><span>27·22</span><span>28·09</span><span>28·22</span><span>29·09</span><span>29·22</span><span>30·09</span><span>30·22</span><span>1·09</span></div>
+      </div>
+      <p class="fine">조회수는 “최근 30일 누적”이라 하루치가 아니라 계속 쌓이는 값입니다. 밤 22:38부터 10시간 반에 <b>9,694회</b>가 더 늘어 하루 증가로는 최대였습니다. (가로축은 기록한 순서이고 간격은 실제 시간과 다릅니다.)</p>
+    </div>
+    <div class="card" style="--accent:var(--th)">
+      <h2><span class="dot"></span>최근 게시물과 반응</h2>
+      <ul class="clean">
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgYiij0EqaO" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">오늘 08:00 타래 1/2 — 앤트로픽 15.86% 급등, 나스닥 +1.45%, 엔비디아 GPU 추적 카드</div>
+              <div class="mt">12/1 08:00 발행 · 2편 · 1시간에 <b>24회</b> · 조회한 사람 16명 · 답글 1 · 조회 출처 검색 64%</div>
+            </div>
+            <div class="views">24<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgXdyK4Ej9W" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/30 22:00 미니 타래 1/2 — 코스피 +6.21% 급등 vs 비트코인 11월 -24%, 코인 ETF 순유출 58억 달러</div>
+              <div class="mt">11/30 22:00 발행 · 2편 · 14 → <b>88회</b> (+74, 하룻밤 최대 상승) · 답글 2</div>
+            </div>
+            <div class="views">88<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgXJJ9vEiJm" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/30 19:00 타래 1/2 — 코스피 +6.21%(5,221.17), 외국인 2.88조 순매수</div>
+              <div class="mt">11/30 19:00 발행 · 2편 · 46 → <b>79회</b> (+33) · <b>답글 8</b> · 좋아요 1</div>
+            </div>
+            <div class="views">79<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgV9vfPkqje" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/30 08:00 타래 1/2 — 코스피 5,000 도전, 필라 반도체 +4.69%, 증안펀드 20조 회의</div>
+              <div class="mt">11/30 08:00 발행 · 2편 · 30 → <b>32회</b> (+2)</div>
+            </div>
+            <div class="views">32<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgU5HYtkmJP" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/29 22:00 미니 타래 1/2 — 젠슨 황 GTC 기조연설 페이지 삭제, 미 의회 증언</div>
+              <div class="mt">11/29 22:00 발행 · 2편 · 86 → <b>94회</b> (+8)</div>
+            </div>
+            <div class="views">94<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgUkefvkkZJ" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/29 19:00 타래 1/2 — 증안펀드 집행지수 4년 만의 개정, 최대 20조 논의</div>
+              <div class="mt">11/29 19:00 발행 · 2편 · 102 → <b>107회</b> (+5) · 사흘째 100회 유지 · 개별 글 최고</div>
+            </div>
+            <div class="views">107<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgTY-v1EmHL" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/29 08:00 타래 1/2 — 주말 코인 공포지수 10, 10조 증안펀드 회의</div>
+              <div class="mt">11/29 08:00 발행 · 2편 · 38 → <b>39회</b> (+1) · 답글 5</div>
+            </div>
+            <div class="views">39<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.threads.com/@chalddop/post/DgSVxo4kiM3" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">11/28 22:00 미니 타래 1/2 — 공포지수 10, 고래들은 12만 개 순매집</div>
+              <div class="mt">11/28 22:17 발행 · 2편 · 50 → <b>52회</b> (+2)</div>
+            </div>
+            <div class="views">52<small>조회</small></div>
+          </a>
+        </li>
+      </ul>
+      <div class="note">
+        <span class="ic">💬</span>
+        <span>어제 <b>19:00 타래</b>에 답글이 <b>8개</b>로 가장 많고, 밤사이 조회는 <b>22:00 타래가 14 → 88회</b>(+74)로 가장 크게 늘었습니다. 오늘 08:00 타래는 1시간에 24회·조회한 사람 16명으로 어제 같은 시각(32회)보다 낮지만, 조회의 64%가 검색에서 와 주제 검색에는 잡히고 있습니다.</span>
+      </div>
+      <p class="fine">가장 최근 값 기준입니다 — 12/1 08:00 24, 11/30 22:00 88 · 19:00 79 · 08:00 32, 11/29 22:00 94 · 19:00 107 · 08:00 39, 11/28 22:00 52. 개별 글 최고는 11/29 19:00 타래 107회입니다.</p>
+    </div>
+    <div class="card" style="--accent:var(--th)">
+      <h2><span class="dot"></span>자동화 설정과 이미지 A/B/C 기록</h2>
+      <h3>게시 일정 — 하루 3회</h3>
+      <dl class="kv">
+        <dt>08:00</dt><dd>2편 타래 + 요약 카드 이미지 (11/27부터 이 구성 — 그전에는 5편)</dd>
+        <dt>19:00</dt><dd>2편 타래 + 요약 카드 이미지 (저녁 정리 · 11/28까지 5편이던 날도 있음)</dd>
+        <dt>22:00</dt><dd>2편 미니 타래 + AI 일러스트 카드 (마감 브리핑 · 11/25부터 이 형식)</dd>
+      </dl>
+
+      <h3>이미지 스타일 순환 (11/25 시작 · 2회전 진행 중)</h3>
+      <ul class="clean">
+        <li><div class="row"><span class="rank top">A</span><div class="body"><div class="tl">화이트/크림 메모지·신문 스크랩형</div><div class="mt"><b>11/25</b> 23회/14시간 · <b>11/26</b> 2회 (노출 실패) · <b>11/27</b> 37 → 85회 (최고) · <b>11/28</b> 33회 · <b>11/29</b> 35회/하루 · <b>11/30</b> <b>32회</b>/하루 · <b>12/1</b> <b>24회</b>/1시간</div></div></div></li>
+        <li><div class="row"><span class="rank">B</span><div class="body"><div class="tl">굵은 타이포 + 핵심 숫자 1개 매거진 표지형</div><div class="mt"><b>11/25</b> 4회 → 8회 · <b>11/26</b> 67 → 109회 · <b>11/27</b> 53 → 90회 · <b>11/28</b> 22회 정체 · <b>11/29</b> <b>102 → 107회</b> · <b>11/30</b> <b>46 → 79회</b></div></div></div></li>
+        <li><div class="row"><span class="rank top">C</span><div class="body"><div class="tl">주제별 AI 일러스트 생성형</div><div class="mt"><b>11/25</b> 16 → 37회 · <b>11/26</b> 28 → 73회 · <b>11/27</b> 20 → 47회 · <b>11/28</b> 12(18분) → 43회 · <b>11/29</b> 75 → 94회 · <b>11/30</b> <b>14 → 88회</b>(+74)</div></div></div></li>
+      </ul>
+      <p class="fine">어제 세 편 모두 밤사이 한 번 더 크게 늘었습니다 — <b>C(22:00) 14 → 88회</b>(8시간, 최대 상승) · <b>B(19:00) 46 → 79회</b>(답글 8) · <b>A(08:00) 30 → 32회</b>. 오늘 A(08:00)는 1시간에 24회로 어제 하루치(32회)에 근접한 속도입니다.</p>
+
+      <h3>댓글 소통 루틴</h3>
+      <div class="note">
+        <span class="ic">🕘</span>
+        <span>오늘 <b>09:30 · 13:30 · 21:00</b> 세 회차가 예정돼 있습니다(회차당 인기 글 3곳 + 우리 글 대댓글). 어제 세 회차 뒤 <b>팔로워가 6 → 10명</b>(+4)이 됐고 순 팔로워도 +5입니다 — 댓글 소통이 팔로워로 이어지는 흐름이 확인됐으니 오늘 세 회차는 그대로 유지합니다. 어제 저녁 타래 답글 8개에는 대댓글로 이어가기.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TISTORY ================= -->
+  <section class="panel" id="panel-tistory" role="tabpanel" aria-labelledby="tab-tistory">
+    <div class="card" style="--accent:var(--ts)">
+      <div class="chan">
+        <div class="avatar">📝</div>
+        <div class="who">
+          <div class="t">달구랩</div>
+          <div class="h">dalgulab.tistory.com · 아침 주식 / 저녁 AI·개발</div>
+        </div>
+        <a class="btn solid" href="https://dalgulab.tistory.com" target="_blank" rel="noopener">블로그 열기 ↗</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">공개 글</div><div class="v">26<small>편</small></div><div class="d"><span class="chip up">▲ +1</span> 08:19 26번 글</div></div>
+        <div class="stat"><div class="k">임시저장</div><div class="v">6<small>편</small></div><div class="d"><span class="chip flat">변동 없음</span> 08:19 확인값</div></div>
+        <div class="stat"><div class="k">어제 조회 / 방문</div><div class="v">8<small>회</small></div><div class="d">방문자 8명 · 오늘 조회 <b>3</b> / 방문자 <b>3</b></div></div>
+        <div class="stat"><div class="k">누적</div><div class="v">55<small>회</small></div><div class="d">누적 방문자 40명 · 구독자 0</div></div>
+      </div>
+
+      <h3>카테고리</h3>
+      <p style="margin:0;display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="chip ts">주식·증시 9</span>
+        <span class="chip ts">AI·개발 9</span>
+        <span class="chip">앱개발기 3</span>
+        <span class="chip">유튜브 분석기 2</span>
+        <span class="chip">뷰포인트 1</span>
+        <span class="chip">개발 삽질 노트 1</span>
+        <span class="chip">약관·방침 4</span>
+      </p>
+      <p class="fine">분류 전체보기 <b>공개 글 26편</b>. 카테고리별 숫자는 합계가 29로 공개 글 수와 맞지 않아(화면 표시값 그대로 기록) 편수 비교에는 쓰지 않습니다. 오늘 26번 글(주식·증시)이 올라가 주식·증시 8 → 9가 됐습니다.</p>
+    </div>
+
+    <div class="card" style="--accent:var(--ts)">
+      <h2><span class="dot"></span>최근 공개 글 10편 (11/26 ~ 12/1)</h2>
+      <ul class="clean">
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/26" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">코스피 전망·삼성전자 19.4만·원달러 환율 1,324원, 오늘(12/1) 장전 핵심 체크포인트 <b style="color:#08744a">NEW</b></div>
+              <div class="mt"><span class="chip ts">주식·증시</span> <b>12/1 08:19 발행</b> · 오늘 아침 자동 회차 · 관리자 인기글 <b>2위</b>(1회) · 유입 키워드 '삼성전자 야간선물' 2회</div>
+            </div>
+            <div class="views">26<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/25" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">클로드 소네트 4.5 종료·제미나이 4 요금 2배! 오늘(11/30) AI API 대응 코드·GitHub 트렌딩 2선</div>
+              <div class="mt"><span class="chip ts">AI·개발</span> <b>11/30 20:35 발행</b> · 11/30 저녁 자동 회차 · 오늘 인기글 순위 밖</div>
+            </div>
+            <div class="views">25<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/24" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">코스피 전망·원달러 환율 1,333원·증안펀드 20조 회의, 오늘(11/30) 장전 핵심 체크포인트</div>
+              <div class="mt"><span class="chip ts">주식·증시</span> <b>11/30 08:18 발행</b> · 11/30 아침 자동 회차 · 어제 인기글 4회</div>
+            </div>
+            <div class="views">24<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/23" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">허깅페이스 GGUF 악성코드·클로드 과신중 해명! 오늘(11/29) AI 뉴스·파이썬 검증 코드·GitHub 트렌딩 2선</div>
+              <div class="mt"><span class="chip ts">AI·개발</span> <b>11/29 20:35 발행</b> · 11/29 저녁 자동 회차 · 인기글 2위(3회)</div>
+            </div>
+            <div class="views">23<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/22" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">코스피 주간 전망·증안펀드 10조·젠슨 황 청문회, 이번 주(11/30~12/4) 증시 일정 총정리</div>
+              <div class="mt"><span class="chip ts">주식·증시</span> <b>11/29 08:20 발행</b> · 태그 6개 · 11/29 아침 자동 회차</div>
+            </div>
+            <div class="views">22<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/21" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Gemini 전화·Mac 제어 &amp; 클로드 앱 설치! 오늘(11/28) AI 뉴스·파이썬 가드·GitHub 트렌딩 2선</div>
+              <div class="mt"><span class="chip ts">AI·개발</span> <b>11/28 20:35 발행</b> · 태그 8개 · 11/28 저녁 자동 회차</div>
+            </div>
+            <div class="views">21<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/20" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">코스피 전망·삼성전자 17.9만·나스닥 +2.31%…주말(11/28) 정리 및 월요일 장전 체크포인트</div>
+              <div class="mt"><span class="chip ts">주식·증시</span> <b>11/28 08:21 발행</b> · 11/28 아침 자동 회차</div>
+            </div>
+            <div class="views">20<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/19" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">GPT-6.2 사용량 한도·Gemini 4 요금 인상! 오늘(11/27) AI 뉴스·GitHub 트렌딩 2선</div>
+              <div class="mt"><span class="chip ts">AI·개발</span> <b>11/27 20:34 발행</b> · 11/27 저녁 자동 회차</div>
+            </div>
+            <div class="views">19<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/18" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">코스피 전망·삼성전자 배당·야간선물 +0.17%…오늘(11/27) 장전 핵심 체크포인트</div>
+              <div class="mt"><span class="chip ts">주식·증시</span> <b>11/27 08:19 발행</b> · 11/27 아침 자동 회차</div>
+            </div>
+            <div class="views">18<small>글 번호</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://dalgulab.tistory.com/17" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Claude Skills over MCP · 오픈AI 프라이빗 인퍼런스! 오늘(11/26) AI 뉴스·GitHub 트렌딩 2선</div>
+              <div class="mt"><span class="chip ts">AI·개발</span> <b>11/26 20:35 발행</b> · 11/26 저녁 자동 회차</div>
+            </div>
+            <div class="views">17<small>글 번호</small></div>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="card" style="--accent:var(--ts)">
+      <h2><span class="dot"></span>임시저장 6편 (대기 중)</h2>
+      <ul class="clean">
+        <li><div class="row"><span class="rank">1</span><div class="body"><div class="tl">미국 증시 프리마켓·정규장·애프터마켓 시간과 서머타임 정리</div><div class="mt"><span class="chip ts">주식·증시</span> 태그 8개 · 원고 <code>downloads/tistory-2026-11-24-draft1.md</code></div></div></div></li>
+        <li><div class="row"><span class="rank">2</span><div class="body"><div class="tl">바이브코딩할 때 AI가 엉뚱한 코드 안 짜게 만드는 CLAUDE.md 작성 가이드</div><div class="mt"><span class="chip ts">AI·개발</span> 태그 8개 · 원고 <code>downloads/tistory-2026-11-24-draft2.md</code></div></div></div></li>
+        <li><div class="row"><span class="rank">3</span><div class="body"><div class="tl">GitHub 오픈소스 프로젝트 처음 볼 때 5분 만에 구조 파악하는 순서</div><div class="mt"><span class="chip ts">AI·개발</span> 태그 8개 · 원고 <code>downloads/tistory-2026-11-24-draft3.md</code></div></div></div></li>
+        <li><div class="row"><span class="rank">4~6</span><div class="body"><div class="tl">밤사이 새로 저장된 초안 3편</div><div class="mt">글쓰기 화면 하단 <b>“임시저장 개수 6개”</b>로 확인 · 이번 회차에서는 개수만 확인해 제목은 아직 기록하지 않았습니다</div></div></div></li>
+      </ul>
+      <p class="fine">임시저장은 공개 목록에 나오지 않습니다. 오늘 08:19 글을 발행할 때 확인한 <b>“임시저장 개수 6개”</b> 그대로이고, 이번 회차에서는 다시 열지 않았습니다. 12/1 12:00 회차부터 화목토 1편씩 이 초안을 공개 글로 승격할 예정입니다.</p>
+    </div>
+
+    <div class="card" style="--accent:var(--ts)">
+      <h2><span class="dot"></span>발행 일정과 유입</h2>
+      <dl class="kv">
+        <dt>매일 08:15</dt><dd><span class="chip ts">주식·증시</span> 간밤 미장 마감 + 국장 마감 복기 + 오늘 장전 체크포인트</dd>
+        <dt>매일 20:30</dt><dd><span class="chip ts">AI·개발</span> AI 최신 뉴스 + 실전 코딩 팁 + GitHub 트렌딩</dd>
+        <dt>형식</dt><dd>1,500~2,500자 · 태그 5~8개 · 요약 카드 1장 · 카테고리 고정</dd>
+      </dl>
+      <p class="fine">오늘은 08:19 <b>26번 글</b>(주식·증시)이 나갔고, 저녁 20:35에 <b>27번 글</b>(AI·개발)이 나갑니다. 11/30에는 24번(주식·증시)·25번(AI·개발) 두 편이 나갔습니다.</p>
+      <p class="fine">오늘 유입은 검색 <b>2건</b>(다음 2) · 직접 <b>1건</b>, SNS 0건이고 <b>유입 키워드 ‘삼성전자 야간선물’이 2회</b>로 처음 잡혔습니다. 오늘 조회 <b>3</b>·방문자 <b>3</b>(누적 55·40), 어제는 <b>8·8</b>이었습니다. 26편을 쌓는 동안 처음으로 검색 키워드가 생겼으니, 12/1 12:00 회차에서 26번 글 색인 상태와 함께 확인할 만합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= INSTAGRAM ================= -->
+  <section class="panel" id="panel-instagram" role="tabpanel" aria-labelledby="tab-instagram">
+    <div class="card" style="--accent:var(--ig)">
+      <div class="chan">
+        <div class="avatar">📸</div>
+        <div class="who">
+          <div class="t">Tiny Wow</div>
+          <div class="h">@tinywow81 · 동물·자연 쇼츠 재사용 릴스 · 11/28부터 대시보드에 포함</div>
+        </div>
+        <a class="btn solid" href="https://www.instagram.com/tinywow81/" target="_blank" rel="noopener">프로필 열기 ↗</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">게시물(릴스)</div><div class="v">9<small>편</small></div><div class="d"><span class="chip up">▲ +1</span> 08:33 수달 릴스</div></div>
+        <div class="stat"><div class="k">팔로워</div><div class="v">0<small>명</small></div><div class="d"><span class="chip flat">변동 없음</span> 팔로우 0 · 닷새째</div></div>
+        <div class="stat"><div class="k">최근 릴스 조회</div><div class="v">209<small>회</small></div><div class="d">판다 · 독수리 194 · 아시아사자 168 · 제작사자 142 · 하마 138 · 농장 37 · 수달 26 · 부엉이 5 · 펭귄 0</div></div>
+        <div class="stat"><div class="k">좋아요</div><div class="v">10<small>개</small></div><div class="d">독수리 3 · 아시아사자 3 · 하마 2 · 판다·제작사자 1 · 수달·부엉이 0 · 댓글 0</div></div>
+      </div>
+
+      <div class="note">
+        <span class="ic">🔗</span>
+        <span>프로필 소개글 <b>“Small Moments, Big Wonder ✨ / Animals, Nature, History &amp; Mysteries 🌍🔍 / Watch full stories on YouTube 👇”</b> + 링크 <b>youtube.com/@TinyWow-m6x</b> 로 유튜브와 연결해 두었습니다.</span>
+      </div>
+      <p class="fine">릴스 조회수는 프로필 → <b>릴스 탭</b> 썸네일에 표시되는 값입니다. 개별 릴스 화면에는 조회수가 나오지 않고 좋아요·댓글만 보입니다.</p>
+    </div>
+
+    <div class="card" style="--accent:var(--ig)">
+      <h2><span class="dot"></span>최근 릴스 9편</h2>
+      <ul class="clean">
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgYmBtBv_9w/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Sea otters hold hands while sleeping so they don't drift apart 🦦<b style="color:#08744a"> NEW</b></div>
+              <div class="mt">12/1 <b>08:33</b> 게시(32분) · 유튜브 쇼츠 재사용 · <b>26회</b> · 좋아요 0 · 댓글 0</div>
+            </div>
+            <div class="views">26<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgXhS4-vlYR/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Owls can't move their eyes at all — so they evolved a wild workaround 🦉</div>
+              <div class="mt">11/30 <b>22:31</b> 게시(10시간 반) · 유튜브 쇼츠 재사용 · 0 → <b>5회</b> · 좋아요 0 · 댓글 0</div>
+            </div>
+            <div class="views">5<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgWnOCAPIfv/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">8 km. 114 decibels. Square vocal cords. 🦁</div>
+              <div class="mt">11/30 <b>14:40</b> 게시(18시간) · 직접 제작 쇼츠 2호 · 117 → <b>142회</b> (+25) · 좋아요 1 · 댓글 0</div>
+            </div>
+            <div class="views">142<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgWBU_DvShR/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Ever wondered why penguins waddle side to side? 🐧✨</div>
+              <div class="mt">11/30 <b>08:34</b> 게시(24시간) · 유튜브 쇼츠 재사용 · <b>조회 0회</b> · 좋아요 0 · 댓글 0</div>
+            </div>
+            <div class="views">0<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgU8jnkP8ti/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Six farm babies, one true fact each — only ONE comes home with you 🏡🐷🐑🐥</div>
+              <div class="mt">11/29 <b>22:30</b> 게시(하루) · 35 → <b>37회</b> · 좋아요 0 · 댓글 0</div>
+            </div>
+            <div class="views">37<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgUCJ5BPsBx/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Two miles away — that's how far an eagle can spot a rabbit 🦅</div>
+              <div class="mt">11/29 <b>14:00</b> 게시(33시간) · 직접 제작 쇼츠 1호 · 190 → <b>194회</b> · 좋아요 3 · 댓글 0</div>
+            </div>
+            <div class="views">194<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgTf4UTv4K9/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">A baby hippo lost at sea ran straight to a 100-year-old tortoise 🦛🐢</div>
+              <div class="mt">11/29 <b>09:04</b> 재게시(이틀) · 오언과 음지 실화 · <b>138회</b>(변동 없음) · 좋아요 2 · 댓글 0</div>
+            </div>
+            <div class="views">138<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgSXwHkPl5g/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Where do wild lions live outside Africa? Only in Gir, India 🦁</div>
+              <div class="mt">11/28 <b>23:00경</b> 게시 · 아시아사자 891마리 서사 · <b>168회</b>(변동 없음) · 좋아요 3 · 댓글 0</div>
+            </div>
+            <div class="views">168<small>조회</small></div>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/reel/DgRZmv0v6cs/" target="_blank" rel="noopener">
+            <div class="body">
+              <div class="tl">Why are giant pandas trapped in one of the world's worst diets? 🐼🎋</div>
+              <div class="mt">11/28 <b>13:30경</b> 게시(사흘) · <b>209회</b>(변동 없음) · 좋아요 1 · 댓글 0</div>
+            </div>
+            <div class="views">209<small>조회</small></div>
+          </a>
+        </li>
+      </ul>
+      <p class="fine">아홉 릴스 모두 캡션 끝에 유튜브 링크(@TinyWow-m6x)와 해시태그 5개를 달았습니다. 조회는 판다 <b>209</b> &gt; 독수리 <b>194</b> &gt; 아시아사자 <b>168</b> &gt; 제작 사자 <b>142</b> &gt; 하마 <b>138</b> &gt; 농장 동물 <b>37</b> &gt; 수달 <b>26</b> &gt; 부엉이 <b>5</b> &gt; <b>펭귄 0</b> 순입니다. 제작 쇼츠 2호가 18시간에 142회로 1호(57시간 194회)보다 빠르고, <b>펭귄만 24시간째 0회</b>입니다. 팔로워 0인 계정이라 모든 도달이 추천 피드에서 나옵니다.</p>
+    </div>
+    <div class="card" style="--accent:var(--ig)">
+      <h2><span class="dot"></span>운영 메모 · 다음 할 일</h2>
+      <h3>지금 상태</h3>
+      <dl class="kv">
+        <dt>계정</dt><dd>@tinywow81 · 표시 이름 Tiny Wow</dd>
+        <dt>콘텐츠</dt><dd>유튜브 쇼츠 재사용 7편 + 직접 제작 쇼츠 2편(독수리·사자) = 릴스 9편</dd>
+        <dt>도달</dt><dd>팔로워 0 → 추천 피드에만 의존 · 판다 209 / 독수리 194 / 아시아사자 168 / 제작 사자 142 / 하마 138 / 농장 37 / 수달 26 / 부엉이 5 / 펭귄 0</dd>
+        <dt>연결</dt><dd>프로필 링크 → 유튜브 @TinyWow-m6x</dd>
+      </dl>
+      <h3>다음 할 일</h3>
+      <ul class="clean">
+        <li><div class="row"><span class="rank top">1</span><div class="body"><div class="tl">펭귄 릴스 재게시 판단</div><div class="mt">08:34 게시 후 <b>24시간째 0회</b> · 같은 재사용 편 수달은 32분에 26회, 부엉이는 10시간 반에 5회 → 계정이 아니라 그 편만 노출에서 빠진 것 · 첫 프레임·캡션을 바꿔 오늘 밤 회차에 다시 올릴지 결정</div></div></div></li>
+        <li><div class="row"><span class="rank top">2</span><div class="body"><div class="tl">제작 쇼츠 2호(사자) 24시간 성적 보기</div><div class="mt">18시간에 <b>142회</b> · 1호 독수리는 57시간에 194회 → 오늘 14:40에 200회를 넘으면 제작물 우위가 굳어짐</div></div></div></li>
+        <li><div class="row"><span class="rank top">3</span><div class="body"><div class="tl">수달 릴스가 32분에 26회로 출발했습니다</div><div class="mt">08:33 게시 · 어제 같은 시간대 펭귄이 0회였던 것과 대비 · 오늘 밤까지 100회를 넘는지로 '오전 재사용 편이 먹히는 시간대'인지 판단</div></div></div></li>
+      </ul>
+      <p class="fine">인스타는 11/28 22:35부터 대시보드의 4번째 채널입니다. 오늘 08:33 수달 릴스로 게시물 9편이 됐고, 다음 회차는 오늘 오후/밤 편입니다. 좋아요는 9편 합계 10개(독수리·아시아사자 3씩)로, 도달은 되지만 반응으로 이어지지 않는 상태가 이어집니다.</p>
+    </div>
+  </section>
+  <footer class="foot">
+    <div>수집 2026-12-01 09:10 KST · 각 플랫폼 화면 표시값 기준 · 직전 측정 11/30 22:38</div>
+    <div>
+      <a href="https://www.youtube.com/@TinyWow-m6x" target="_blank" rel="noopener">youtube.com/@TinyWow-m6x</a> ·
+      <a href="https://www.threads.com/@chalddop" target="_blank" rel="noopener">threads.com/@chalddop</a> ·
+      <a href="https://dalgulab.tistory.com" target="_blank" rel="noopener">dalgulab.tistory.com</a> ·
+      <a href="https://www.instagram.com/tinywow81/" target="_blank" rel="noopener">instagram.com/tinywow81</a>
+    </div>
+    <a class="totop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+  function activate(name, opts) {
+    var found = false;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-panel') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) { found = true; }
+    });
+    if (!found) { name = 'overview'; tabs[0].setAttribute('aria-selected', 'true'); }
+    panels.forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+    if (opts && opts.focus) {
+      var active = document.querySelector('.tab[aria-selected="true"]');
+      if (active) {
+        if (opts.scroll && active.scrollIntoView) {
+          active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+        active.focus({ preventScroll: true });
+      }
+    }
+    if (opts && opts.scroll) {
+      var bar = document.querySelector('.tabs');
+      var stuck = bar.getBoundingClientRect().top <= 1;
+      if (stuck) {
+        var target = document.getElementById('panel-' + name);
+        if (target) {
+          var y = target.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 4;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+    }
+    try {
+      if (history.replaceState) { history.replaceState(null, '', '#' + name); }
+    } catch (e) {}
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activate(tab.getAttribute('data-panel'), { scroll: true }); });
+    tab.addEventListener('keydown', function (ev) {
+      var i = tabs.indexOf(tab), next = null;
+      if (ev.key === 'ArrowRight') { next = tabs[(i + 1) % tabs.length]; }
+      if (ev.key === 'ArrowLeft') { next = tabs[(i - 1 + tabs.length) % tabs.length]; }
+      if (ev.key === 'Home') { next = tabs[0]; }
+      if (ev.key === 'End') { next = tabs[tabs.length - 1]; }
+      if (next) {
+        ev.preventDefault();
+        activate(next.getAttribute('data-panel'), { focus: true, scroll: true });
+      }
+    });
+  });
+
+  var initial = (location.hash || '').replace('#', '');
+  if (initial && document.getElementById('panel-' + initial)) {
+    activate(initial);
+  }
+})();
+</script>
+</body>
+</html>
