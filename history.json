@@ -1258,200 +1258,443 @@
     "note": "릴스 8편(재사용 6 + 제작 2). 오늘 제작 사자 117회(8시간) · 부엉이 0회(10분) · 펭귄 0회 14시간 지속. 좋아요 합 10 · 팔로워 0"
    }
   },
-    {
-        "at": "2026-12-01T09:10:00+09:00",
-        "source": "2026-12-01 아침 자동 갱신 (예약 작업 · 공개 페이지·인사이트·관리자 통계·YouTube RSS 확인값)",
-        "youtube": {
-             "subscribers": 44,
-             "videos": 38,
-             "totalViews": 24931,
-             "longform": {
-                   "krakatoa": 10,
-                   "voyager": 14,
-                   "knut": 8,
-                   "hachiko": 124,
-                   "wojtek": 39,
-                   "wildlife": 43,
-                   "cuteAnimals": 29,
-                   "sum": 267
-             },
-             "shorts": {
-                   "top": 1900,
-                   "over1000": 15,
-                   "publicCount": 31,
-                   "latest": {
-                          "langur": 146,
-                          "meerkat": 41,
-                          "raccoons": 263,
-                          "volcano": 2,
-                          "moonLander": 80,
-                          "redPanda": 939,
-                          "recordStars": 20,
-                          "cliffClimbers": 5,
-                          "peacocks": 144,
-                          "cats": 1300,
-                          "squirrel": 725,
-                          "lions": 1900,
-                          "dogFollows": 1000,
-                          "polarBear": 792,
-                          "elephants": 1000,
-                          "goldfish": 957,
-                          "snowCat": 1100,
-                          "dogsFood": 1000,
-                          "hachiko": 333,
-                          "penguins": 1300,
-                          "dolphins": 772,
-                          "oldDog": 1000,
-                          "bearSoldier": 344,
-                          "otters": 1100,
-                          "fourBabyAnimals": 1100,
-                          "hippoTortoise": 1700,
-                          "farmAnimals": 1300,
-                          "owls": 1100,
-                          "sixBabyAnimals": 53,
-                          "deer": 1200,
-                          "bears": 1700
-                   },
-                   "sumApprox": 24416
-             },    "note": "밤 사이 쇼츠 1편 추가(Langur Babies 23:30 · 146회)로 영상 38개 · 구독자 43→44 회복 · 총 조회수 +363. 롱폼 7편 267회 + 쇼츠 31편 약 24,416회 = 24,683회로 채널 정보란(24,931회)과 248회 차이(밤 27회)"
-        },
-        "threads": {
-             "followers": 10,
-             "views30d": 36620,
-             "visitors30d": 29531,
-             "reactions30d": 221,
-             "netFollowers": 5,
-             "recentViews": "3.6만회",
-             "status": "게시 정상 (오늘 08:00 타래 발행 · 댓글 소통 09:30·13:30·21:00 예정)",
-             "postsToday": {
-                   "08:00": 24
-             },
-             "posts11_30": {
-                   "08:00": 32,
-                   "19:00": 79,
-                   "22:00": 88
-             },
-             "audience": {
-                   "followers": 8,
-                   "nonFollowers": "2.9만",
-                   "koreaShare": "92%"
-             },
-             "postDetail": {
-                   "08:00": {
-                          "views": 24,
-                          "visitors": 16,
-                          "replies": 1,
-                          "likes": 0,
-                          "sources": "검색 64% · 프로필 32% · 홈 5%"
-                   }
-             },
-             "note": "30일 26,926→36,620(+9,694) · 22,020→29,531(+7,511) · 170→221(+51) · 팔로워 6→10명(+4, 순 +5) · 프로필 표시 2.6만→3.6만. 오늘 08:00 타래는 1시간에 24회·조회한 사람 16명(어제 08:00 32회)"
-        },
-        "tistory": {
-             "publicPosts": 26,
-             "drafts": 6,
-             "visitsYesterday": 8,
-             "visitorsYesterday": 8,
-             "visitsToday": 3,
-             "visitorsToday": 3,
-             "viewsTotal": 55,
-             "visitorsTotal": 40,
-             "subscribers": 0,
-             "inflow": {
-                   "search": "2건 (다음 2)",
-                   "sns": "0건",
-                   "etc": "1건 (직접 1)",
-                   "note": "유입 키워드 '삼성전자 야간선물' 2회"
-             },
-             "categories": {     "주식·증시": 9,
-                   "AI·개발": 9,
-                   "앱개발기": 3,
-                   "유튜브 분석기": 2,
-                   "뷰포인트": 1,
-                   "개발 삽질 노트": 1,
-                   "약관·방침": 4
-             },
-             "latestPost": {
-                   "id": 26,
-                   "publishedAt": "2026-12-01T08:19:00+09:00",
-                   "category": "주식·증시"
-             },
-             "note": "오늘 조회 3(하락 -5)·방문자 3, 어제 8·8 · 누적 52→55 / 37→40. 유입 키워드 '삼성전자 야간선물' 2회 첫 포착 · 카테고리 합계 29로 공개 글 26편과 불일치(화면 표시값 그대로)"
-        },
-        "instagram": {
-             "handle": "@tinywow81",
-             "posts": 9,
-             "followers": 0,
-             "following": 0,
-             "reels": {
-                   "otter": {
-                          "shortcode": "DgYmBtBv_9w",
-                          "publishedAt": "2026-12-01T08:33:00+09:00",
-                          "views": 26,
-                          "likes": 0,
-                          "comments": 0
-                   },
-                   "owl": {
-                          "shortcode": "DgXhS4-vlYR",
-                          "publishedAt": "2026-11-30T22:31:00+09:00",
-                          "views": 5,
-                          "likes": 0,
-                          "comments": 0
-                   },
-                   "lionMade": {
-                          "shortcode": "DgWnOCAPIfv",
-                          "publishedAt": "2026-11-30T14:40:00+09:00",
-                          "views": 142,
-                          "likes": 1,
-                          "comments": 0
-                   },
-                   "penguin": {
-                          "shortcode": "DgWBU_DvShR",
-                          "publishedAt": "2026-11-30T08:34:00+09:00",
-                          "views": 0,
-                          "likes": 0,
-                          "comments": 0
-                   },
-                   "farmAnimals": {
-                          "shortcode": "DgU8jnkP8ti",
-                          "publishedAt": "2026-11-29T22:30:00+09:00",
-                          "views": 37,
-                          "likes": 0,
-                          "comments": 0
-                   },
-                   "eagle": {      "shortcode": "DgUCJ5BPsBx",
-                          "publishedAt": "2026-11-29T14:00:00+09:00",
-                          "views": 194,
-                          "likes": 3,
-                          "comments": 0
-                   },
-                   "hippo": {
-                          "shortcode": "DgTf4UTv4K9",
-                          "publishedAt": "2026-11-29T09:04:00+09:00",
-                          "views": 138,
-                          "likes": 2,
-                          "comments": 0
-                   },
-                   "lions": {
-                          "shortcode": "DgSXwHkPl5g",
-                          "publishedAt": "2026-11-28T23:00:00+09:00",
-                          "views": 168,
-                          "likes": 3,
-                          "comments": 0
-                   },
-                   "panda": {
-                          "shortcode": "DgRZmv0v6cs",
-                          "publishedAt": "2026-11-28T13:30:00+09:00",
-                          "views": 209,
-                          "likes": 1,
-                          "comments": 0
-                   }
-             },
-             "note": "릴스 9편(재사용 7 + 제작 2). 08:33 수달 릴스 추가(26회/32분) · 부엉이 5회로 처음 반응 · 제작 사자 117→142회 · 펭귄은 24시간째 0회. 좋아요 합 10 · 팔로워 0"
-        }
-    }
- ]}
- 
-                    
-              
-         
+  {
+   "at": "2026-12-01T09:10:00+09:00",
+   "source": "2026-12-01 아침 자동 갱신 (예약 작업 · 공개 페이지·인사이트·관리자 통계·YouTube RSS 확인값)",
+   "youtube": {
+    "subscribers": 44,
+    "videos": 38,
+    "totalViews": 24931,
+    "longform": {
+     "krakatoa": 10,
+     "voyager": 14,
+     "knut": 8,
+     "hachiko": 124,
+     "wojtek": 39,
+     "wildlife": 43,
+     "cuteAnimals": 29,
+     "sum": 267
+    },
+    "shorts": {
+     "top": 1900,
+     "over1000": 15,
+     "publicCount": 31,
+     "latest": {
+      "langur": 146,
+      "meerkat": 41,
+      "raccoons": 263,
+      "volcano": 2,
+      "moonLander": 80,
+      "redPanda": 939,
+      "recordStars": 20,
+      "cliffClimbers": 5,
+      "peacocks": 144,
+      "cats": 1300,
+      "squirrel": 725,
+      "lions": 1900,
+      "dogFollows": 1000,
+      "polarBear": 792,
+      "elephants": 1000,
+      "goldfish": 957,
+      "snowCat": 1100,
+      "dogsFood": 1000,
+      "hachiko": 333,
+      "penguins": 1300,
+      "dolphins": 772,
+      "oldDog": 1000,
+      "bearSoldier": 344,
+      "otters": 1100,
+      "fourBabyAnimals": 1100,
+      "hippoTortoise": 1700,
+      "farmAnimals": 1300,
+      "owls": 1100,
+      "sixBabyAnimals": 53,
+      "deer": 1200,
+      "bears": 1700
+     },
+     "sumApprox": 24416
+    },
+    "note": "밤 사이 쇼츠 1편 추가(Langur Babies 23:30 · 146회)로 영상 38개 · 구독자 43→44 회복 · 총 조회수 +363. 롱폼 7편 267회 + 쇼츠 31편 약 24,416회 = 24,683회로 채널 정보란(24,931회)과 248회 차이(밤 27회)"
+   },
+   "threads": {
+    "followers": 10,
+    "views30d": 36620,
+    "visitors30d": 29531,
+    "reactions30d": 221,
+    "netFollowers": 5,
+    "recentViews": "3.6만회",
+    "status": "게시 정상 (오늘 08:00 타래 발행 · 댓글 소통 09:30·13:30·21:00 예정)",
+    "postsToday": {
+     "08:00": 24
+    },
+    "posts11_30": {
+     "08:00": 32,
+     "19:00": 79,
+     "22:00": 88
+    },
+    "audience": {
+     "followers": 8,
+     "nonFollowers": "2.9만",
+     "koreaShare": "92%"
+    },
+    "postDetail": {
+     "08:00": {
+      "views": 24,
+      "visitors": 16,
+      "replies": 1,
+      "likes": 0,
+      "sources": "검색 64% · 프로필 32% · 홈 5%"
+     }
+    },
+    "note": "30일 26,926→36,620(+9,694) · 22,020→29,531(+7,511) · 170→221(+51) · 팔로워 6→10명(+4, 순 +5) · 프로필 표시 2.6만→3.6만. 오늘 08:00 타래는 1시간에 24회·조회한 사람 16명(어제 08:00 32회)"
+   },
+   "tistory": {
+    "publicPosts": 26,
+    "drafts": 6,
+    "visitsYesterday": 8,
+    "visitorsYesterday": 8,
+    "visitsToday": 3,
+    "visitorsToday": 3,
+    "viewsTotal": 55,
+    "visitorsTotal": 40,
+    "subscribers": 0,
+    "inflow": {
+     "search": "2건 (다음 2)",
+     "sns": "0건",
+     "etc": "1건 (직접 1)",
+     "note": "유입 키워드 '삼성전자 야간선물' 2회"
+    },
+    "categories": {
+     "주식·증시": 9,
+     "AI·개발": 9,
+     "앱개발기": 3,
+     "유튜브 분석기": 2,
+     "뷰포인트": 1,
+     "개발 삽질 노트": 1,
+     "약관·방침": 4
+    },
+    "latestPost": {
+     "id": 26,
+     "publishedAt": "2026-12-01T08:19:00+09:00",
+     "category": "주식·증시"
+    },
+    "note": "오늘 조회 3(하락 -5)·방문자 3, 어제 8·8 · 누적 52→55 / 37→40. 유입 키워드 '삼성전자 야간선물' 2회 첫 포착 · 카테고리 합계 29로 공개 글 26편과 불일치(화면 표시값 그대로)"
+   },
+   "instagram": {
+    "handle": "@tinywow81",
+    "posts": 9,
+    "followers": 0,
+    "following": 0,
+    "reels": {
+     "otter": {
+      "shortcode": "DgYmBtBv_9w",
+      "publishedAt": "2026-12-01T08:33:00+09:00",
+      "views": 26,
+      "likes": 0,
+      "comments": 0
+     },
+     "owl": {
+      "shortcode": "DgXhS4-vlYR",
+      "publishedAt": "2026-11-30T22:31:00+09:00",
+      "views": 5,
+      "likes": 0,
+      "comments": 0
+     },
+     "lionMade": {
+      "shortcode": "DgWnOCAPIfv",
+      "publishedAt": "2026-11-30T14:40:00+09:00",
+      "views": 142,
+      "likes": 1,
+      "comments": 0
+     },
+     "penguin": {
+      "shortcode": "DgWBU_DvShR",
+      "publishedAt": "2026-11-30T08:34:00+09:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+     },
+     "farmAnimals": {
+      "shortcode": "DgU8jnkP8ti",
+      "publishedAt": "2026-11-29T22:30:00+09:00",
+      "views": 37,
+      "likes": 0,
+      "comments": 0
+     },
+     "eagle": {
+      "shortcode": "DgUCJ5BPsBx",
+      "publishedAt": "2026-11-29T14:00:00+09:00",
+      "views": 194,
+      "likes": 3,
+      "comments": 0
+     },
+     "hippo": {
+      "shortcode": "DgTf4UTv4K9",
+      "publishedAt": "2026-11-29T09:04:00+09:00",
+      "views": 138,
+      "likes": 2,
+      "comments": 0
+     },
+     "lions": {
+      "shortcode": "DgSXwHkPl5g",
+      "publishedAt": "2026-11-28T23:00:00+09:00",
+      "views": 168,
+      "likes": 3,
+      "comments": 0
+     },
+     "panda": {
+      "shortcode": "DgRZmv0v6cs",
+      "publishedAt": "2026-11-28T13:30:00+09:00",
+      "views": 209,
+      "likes": 1,
+      "comments": 0
+     }
+    },
+    "note": "릴스 9편(재사용 7 + 제작 2). 08:33 수달 릴스 추가(26회/32분) · 부엉이 5회로 처음 반응 · 제작 사자 117→142회 · 펭귄은 24시간째 0회. 좋아요 합 10 · 팔로워 0"
+   }
+  },
+  {
+   "at": "2026-12-01T22:40:00+09:00",
+   "source": "2026-12-01 밤 자동 갱신 (예약 작업 · 공개 페이지·인사이트·관리자 통계·YouTube RSS 확인값)",
+   "youtube": {
+    "subscribers": 46,
+    "videos": 39,
+    "totalViews": 25243,
+    "longform": {
+     "krakatoa": 14,
+     "voyager": 14,
+     "knut": 8,
+     "hachiko": 125,
+     "wojtek": 41,
+     "wildlife": 43,
+     "cuteAnimals": 29,
+     "sum": 274
+    },
+    "shorts": {
+     "top": 1900,
+     "over1000": 15,
+     "publicCount": 32,
+     "latest": {
+      "bear": 904,
+      "langur": 233,
+      "meerkat": 56,
+      "raccoons": 350,
+      "volcano": 3,
+      "moonLander": 103,
+      "redPanda": 939,
+      "recordStars": 21,
+      "cliffClimbers": 5,
+      "peacocks": 144,
+      "cats": 1300,
+      "squirrel": 725,
+      "lions": 1900,
+      "dogFollows": 1000,
+      "polarBear": 792,
+      "elephants": 1000,
+      "goldfish": 963,
+      "snowCat": 1100,
+      "dogsFood": 1000,
+      "hachiko": 333,
+      "penguins": 1300,
+      "dolphins": 772,
+      "oldDog": 1000,
+      "bearSoldier": 344,
+      "otters": 1100,
+      "fourBabyAnimals": 1100,
+      "hippoTortoise": 1700,
+      "farmAnimals": 1300,
+      "owls": 1100,
+      "sixBabyAnimals": 53,
+      "deer": 1200,
+      "bears": 1700
+     },
+     "sumApprox": 25540
+    },
+    "note": "10:00 쇼츠 Black Bear Moms(904회) 신규로 영상 38→39 · 구독자 44→46 · 채널 총 조회수 24,931→25,243(+312). Raccoons 263→350·Langur 146→233 나란히 +87. 영상별 합계 25,814회가 채널 정보란(25,243)보다 571회 많음(오전에는 반대로 -248)"
+   },
+   "threads": {
+    "followers": 13,
+    "views30d": 42281,
+    "visitors30d": 34220,
+    "reactions30d": 267,
+    "netFollowers": 5,
+    "recentViews": "4.2만회",
+    "status": "게시 정상 (오늘 08:00·19:00·22:00 세 타래 발행 · 댓글 소통 09:30·13:30·21:00 루틴)",
+    "postsToday": {
+     "08:00": 57,
+     "19:00": 18,
+     "22:00": 18
+    },
+    "posts11_30": {
+     "08:00": 32,
+     "19:00": 79,
+     "22:00": 88
+    },
+    "audience": {
+     "followers": 11,
+     "nonFollowers": "3.4만",
+     "koreaShare": "92%"
+    },
+    "postDetail": {
+     "08:00": {
+      "views": 57,
+      "visitors": 40,
+      "replies": 1,
+      "likes": 0,
+      "profileVisits": 0
+     },
+     "19:00": {
+      "views": 18,
+      "visitors": 13,
+      "replies": 1,
+      "likes": 0,
+      "profileVisits": 0
+     },
+     "22:00": {
+      "views": 18,
+      "visitors": 12,
+      "replies": 1,
+      "likes": 0,
+      "profileVisits": 0
+     }
+    },
+    "note": "30일 36,620→42,281(+5,661) · 29,531→34,220(+4,689) · 221→267(+46) · 팔로워 10→13명(+3, 순 +5) · 프로필 표시 3.6만→4.2만. 오늘 08:00 57회로 최고, 19:00·22:00은 각 18회로 낮음"
+   },
+   "tistory": {
+    "publicPosts": 28,
+    "drafts": 5,
+    "visitsYesterday": 8,
+    "visitorsYesterday": 8,
+    "visitsToday": 4,
+    "visitorsToday": 4,
+    "viewsTotal": 56,
+    "visitorsTotal": 41,
+    "subscribers": 0,
+    "inflow": {
+     "search": "2건 (다음 2)",
+     "sns": "0건",
+     "etc": "2건 (직접 2)",
+     "note": "유입 키워드 '삼성전자 야간선물' 2회 이틀째"
+    },
+    "categories": {
+     "주식·증시": 9,
+     "AI·개발": 11,
+     "앱개발기": 3,
+     "유튜브 분석기": 2,
+     "뷰포인트": 1,
+     "개발 삽질 노트": 1,
+     "약관·방침": 4
+    },
+    "latestPost": {
+     "id": 28,
+     "publishedAt": "2026-12-01T20:34:00+09:00",
+     "category": "AI·개발"
+    },
+    "postsToday": [
+     {
+      "id": 26,
+      "publishedAt": "2026-12-01T08:19:00+09:00",
+      "category": "주식·증시"
+     },
+     {
+      "id": 27,
+      "publishedAt": "2026-12-01T12:01:00+09:00",
+      "category": "AI·개발"
+     },
+     {
+      "id": 28,
+      "publishedAt": "2026-12-01T20:34:00+09:00",
+      "category": "AI·개발"
+     }
+    ],
+    "note": "오늘 26·27·28 세 편 발행(공개 26→28) · 임시저장 6→5 · 오늘 조회 4·방문자 4(어제 8·8) · 누적 56·41 · 카테고리 합계 31로 공개 글 28편과 불일치(화면 표시값 그대로)"
+   },
+   "instagram": {
+    "handle": "@tinywow81",
+    "posts": 11,
+    "followers": 0,
+    "following": 0,
+    "reels": {
+     "snowCat": {
+      "shortcode": "DgaGF0cvHoE",
+      "publishedAt": "2026-12-01T22:33:00+09:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+     },
+     "cat": {
+      "shortcode": "DgZLwEyPxn9",
+      "publishedAt": "2026-12-01T14:03:00+09:00",
+      "views": 125,
+      "likes": 1,
+      "comments": 0
+     },
+     "otter": {
+      "shortcode": "DgYmBtBv_9w",
+      "publishedAt": "2026-12-01T08:33:00+09:00",
+      "views": 131,
+      "likes": 0,
+      "comments": 0
+     },
+     "owl": {
+      "shortcode": "DgXhS4-vlYR",
+      "publishedAt": "2026-11-30T22:31:00+09:00",
+      "views": 6,
+      "likes": 0,
+      "comments": 0
+     },
+     "lionMade": {
+      "shortcode": "DgWnOCAPIfv",
+      "publishedAt": "2026-11-30T14:40:00+09:00",
+      "views": 142,
+      "likes": 1,
+      "comments": 0
+     },
+     "penguin": {
+      "shortcode": "DgWBU_DvShR",
+      "publishedAt": "2026-11-30T08:34:00+09:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+     },
+     "farmAnimals": {
+      "shortcode": "DgU8jnkP8ti",
+      "publishedAt": "2026-11-29T22:30:00+09:00",
+      "views": 37,
+      "likes": 0,
+      "comments": 0
+     },
+     "eagle": {
+      "shortcode": "DgUCJ5BPsBx",
+      "publishedAt": "2026-11-29T14:00:00+09:00",
+      "views": 194,
+      "likes": 3,
+      "comments": 0
+     },
+     "hippo": {
+      "shortcode": "DgTf4UTv4K9",
+      "publishedAt": "2026-11-29T09:04:00+09:00",
+      "views": 138,
+      "likes": 2,
+      "comments": 0
+     },
+     "lions": {
+      "shortcode": "DgSXwHkPl5g",
+      "publishedAt": "2026-11-28T23:00:00+09:00",
+      "views": 168,
+      "likes": 3,
+      "comments": 0
+     },
+     "panda": {
+      "shortcode": "DgRZmv0v6cs",
+      "publishedAt": "2026-11-28T13:30:00+09:00",
+      "views": 209,
+      "likes": 1,
+      "comments": 0
+     }
+    },
+    "note": "릴스 11편(재사용 9 + 제작 2). 오늘 08:33 수달 26→131(+105)·14:03 고양이 125회·22:33 눈고양이 0회(6분). 부엉이 5→6. 펭귄은 약 38시간째 0회. 좋아요 합 11 · 팔로워 0"
+   }
+  }
+ ]
+}
